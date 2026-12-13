@@ -3,804 +3,1060 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lumeo</title>
+<title>Lumeo · sua produtora de vídeos no PC</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumeo">
-<meta property="og:title" content="Lumeo">
-<meta property="og:description" content="Software para canais do YouTube: caça vídeos que bombaram e produz o vídeo completo 100% no automático.">
+<meta property="og:title" content="Lumeo: diga o nicho, receba o vídeo pronto pra postar">
+<meta property="og:description" content="Programa que roda no seu PC e faz o trabalho de uma produtora inteira para canais no YouTube.">
 <meta property="og:image" content="og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="og.jpg">
-<meta name="description" content="O Lumeo acha os vídeos que estouraram no seu nicho, monta o vídeo inteiro no estilo do seu canal, programa o upload e mostra quanto cada canal está rendendo.">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="description" content="O Lumeo acha o que já estourou no seu nicho, escreve, narra, edita, cria a capa e deixa o upload agendado. Você confere e aprova.">
+<meta name="theme-color" content="#07080C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Poppins:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Poppins:wght@600&family=Anton&family=Caveat:wght@700&family=Playfair+Display:wght@900&display=swap">
+<script>document.documentElement.classList.add('js')</script>
 <style>
+/* VOICE: software sério, escuro e minimalista. IDEA: o lume, uma luz fria que acende no escuro.
+   PICTURE: a estrela do logo acende dentro de órbitas 3D; a linha do tempo do vídeo sobe do chão.
+   COLOUR/TYPE: grafite quase preto com um toque azul-lavanda discreto; Instrument Sans.
+   LAYOUT: faixas escuras, telas em perspectiva que se endireitam ao rolar, muita animação suave. */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 :root{
-  color-scheme:dark;
-  /* tokens = tema Monocromo do próprio Lumeo  */
-  --bg:#0A0A0A; --panel:#121212; --chip:#1C1C1C; --line:#262626; --mut:#8C8C8C; --soft:#B5B5B5; --ink:#F5F5F5; --ac:#FFFFFF; --acink:#0A0A0A;
-  --f-txt:Geist,system-ui,sans-serif; --f-mono:'Geist Mono',ui-monospace,monospace;
-  /* escala 1.25 */
-  --t-xs:.8rem; --t-sm:.9rem; --t-md:1.0625rem; --t-lg:1.25rem; --t-xl:1.5625rem; --t-2xl:clamp(1.9rem,3.2vw,2.45rem); --t-3xl:clamp(2.5rem,5.4vw,4.3rem);
-  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:128px;
-  --r-ctl:999px; --r-box:14px; --r-media:10px;
-  --wrap:1200px;
+  --noite:#07080C; --fundo2:#0B0D14; --painel:#10131C; --chip:#181B27; --linha:#22263A; --linha2:#2E3350;
+  --mudo:#868BA5; --suave:#B8BCD2; --branco:#F2F3FA; --lume:#A9B4FF; --lume-f:rgba(169,180,255,.16);
+  --f:'Instrument Sans',system-ui,sans-serif; --wrap:1180px;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-txt);font-size:var(--t-md);line-height:1.6;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--noite);color:var(--branco);font:400 1.0625rem/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,video{display:block;max-width:100%;height:auto}
 a{color:inherit}
-h1,h2,h3{margin:0;font-weight:600;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--s5)}
-.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-.mut{color:var(--mut)}
-:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}
+ul,ol{margin:0;padding:0;list-style:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--lume);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-/* logo: lume + o com a estrela de luz dentro */
-.logo{display:inline-flex;align-items:center;font-family:Poppins,system-ui,sans-serif;font-weight:600;font-size:28px;line-height:1;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
-.logo .li{position:relative;display:inline-block}
-.logo .li svg{position:absolute;left:var(--sx,.32em);top:var(--sy,.555em);width:.2em;height:.2em;transform:translate(-50%,-50%)}
+/* botões em relevo */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;padding:16px 26px;font:600 1.05rem/1 var(--f);letter-spacing:-.01em;text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.btn-pri{background:linear-gradient(180deg,#FFFFFF,#D7DBF3);color:#07080C;box-shadow:0 5px 0 #464D7A,0 12px 34px -10px rgba(169,180,255,.55)}
+.btn-pri::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:brilho 4.5s ease-in-out infinite;will-change:transform}
+.btn-pri:hover{transform:translateY(-2px);box-shadow:0 7px 0 #464D7A,0 18px 40px -10px rgba(169,180,255,.7)}
+.btn-pri:active{transform:translateY(4px);box-shadow:0 1px 0 #464D7A,0 6px 18px -8px rgba(169,180,255,.5)}
+@keyframes brilho{0%,70%{transform:translateX(0) skewX(-20deg)}100%{transform:translateX(475%) skewX(-20deg)}}
+.btn-sec{color:inherit;border-color:var(--linha2);background:rgba(255,255,255,.02)}
+.btn-sec:hover{border-color:#4A5078;background:rgba(169,180,255,.06)}
+.btn .seta{transition:transform .2s}
+.btn:hover .seta{transform:translateX(4px)}
+.ig{width:18px;height:18px;flex:none}
 
-/* botões */
-.btn{display:inline-flex;align-items:center;gap:10px;border-radius:var(--r-ctl);padding:15px 26px;font:600 1rem/1 var(--f-txt);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
-.btn-pri{background:var(--ac);color:var(--acink)}
-.btn-pri:hover{background:#D9D9D9}
-.btn-sec{border-color:var(--line);color:var(--ink)}
-.btn-sec:hover{border-color:#5A5A5A}
-.btn .seta{transition:transform .2s ease}
-.btn:hover .seta{transform:translateX(3px)}
+/* faixa de compra no fim de cada seção */
+.cta-linha{margin-top:56px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.cta-linha span{color:var(--mudo);font-size:.95rem}
+.cta-linha b{color:var(--branco);font-weight:600}
 
-/* topo = a barra do próprio Lumeo */
-.top{position:sticky;top:0;z-index:40;background:rgba(10,10,10,.94);border-bottom:1px solid var(--line)}
-.top .wrap{height:64px;display:flex;align-items:center;gap:40px}
-.abas{display:flex;gap:28px;height:100%}
-.abas a{position:relative;display:flex;align-items:center;color:var(--mut);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s ease}
-.abas a:hover,.abas a.on{color:var(--ink)}
-.abas a.on{font-weight:600}
-.abas a::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ac);border-radius:2px;transform:scaleX(0);transition:transform .25s ease}
-.abas a.on::after{transform:scaleX(1)}
-.top .btn{margin-left:auto;padding:10px 18px;font-size:14px}
+/* entradas ao rolar (só com JS; sem JS tudo aparece) */
+.js .rv{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.on{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.1s}.js .rv.d2{transition-delay:.2s}.js .rv.d3{transition-delay:.3s}
+/* telas em 3D: chegam inclinadas, endireitam e acompanham o mouse */
+.p3d{perspective:1400px}
+.tela{width:100%;border-radius:14px;border:1px solid var(--linha2);box-shadow:0 0 0 6px rgba(169,180,255,.04),0 40px 80px -36px rgba(0,0,0,.95),0 0 60px -30px rgba(169,180,255,.35);
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.js .p3d .tela{transform:rotateX(22deg) translateY(30px) scale(.94);opacity:0;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .9s ease}
+.js .p3d.on .tela{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));opacity:1}
+.js .p3d.on .tela.mexe{transition:transform .25s ease-out}
 
-/* hero */
-.hero{padding:var(--s9) 0 var(--s4);overflow:hidden;text-align:center}
-.logo-hero{display:flex;justify-content:center;margin:0 auto;font-size:clamp(5.5rem,15vw,12rem);letter-spacing:-.035em;line-height:.9}
-.hero h1{margin:var(--s8) auto 0;font-size:clamp(2.1rem,4.4vw,3.6rem);max-width:18ch}
-.hero .lead{margin:var(--s5) auto 0;font-size:var(--t-lg);color:var(--soft);max-width:52ch;line-height:1.5}
-.cadeia{list-style:none;margin:var(--s6) auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2) 0;font-size:var(--t-sm);font-weight:500}
-.cadeia li{display:flex;align-items:center;color:var(--ink)}
-.cadeia li:not(:last-child)::after{content:'→';color:var(--mut);margin:0 var(--s3);font-family:var(--f-mono)}
-.hero .acoes{margin-top:var(--s7);display:flex;flex-direction:column;align-items:center;gap:var(--s3)}
-.hero .preco-mini{font-size:var(--t-sm);color:var(--mut)}
-.hero .preco-mini b{color:var(--ink);font-weight:600}
-.hero-tela{margin-top:var(--s8)}
-.hero .tela{width:100%;box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
-
-/* trilha das 4 abas */
-.trilha{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
-.trilha ol{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,1fr);max-width:var(--wrap)}
-.trilha li{padding:var(--s6) var(--s5);border-left:1px solid var(--line)}
-.trilha li:first-child{border-left:0}
-.trilha b{display:block;font-size:var(--t-lg);font-weight:600}
-.trilha span{display:block;margin-top:4px;font-size:var(--t-sm);color:var(--mut)}
-
-/* seções das abas */
-.aba{padding:var(--s10) 0}
-.aba-tag{display:inline-block;font-size:14px;font-weight:600;padding-bottom:10px;border-bottom:2px solid var(--ac);margin-bottom:var(--s5)}
-.aba h2{font-size:var(--t-2xl);max-width:20ch}
-.aba .txt>p{margin-top:var(--s4);color:var(--soft);max-width:52ch}
-.lista{list-style:none;margin:var(--s6) 0 0;padding:0;display:grid;gap:var(--s4);max-width:56ch}
-.lista li{padding-left:22px;position:relative;color:var(--soft)}
-.lista li::before{content:'';position:absolute;left:0;top:.72em;width:10px;height:1px;background:var(--mut)}
-.lista b{color:var(--ink);font-weight:600}
-
-.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s8);align-items:start}
-.split.inv{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-.split.inv .txt{order:2}
-.formula{margin-top:var(--s6);border:1px solid var(--line);border-radius:var(--r-box);padding:var(--s5);background:var(--panel)}
-.formula .eq{font-family:var(--f-mono);font-size:var(--t-sm);color:var(--ink)}
-.formula .ex{margin-top:var(--s4);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:var(--t-xs);color:var(--mut)}
-.chip{font-family:var(--f-mono);border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:6px;padding:2px 7px}
-.formula .ex p{flex-basis:100%;font-size:var(--t-sm);color:var(--soft)}
-.legenda{margin-top:var(--s3);font-size:var(--t-xs);color:var(--mut)}
-
-/* moldes: print largo + estilos */
-.aba-moldes .topo-txt{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s8);align-items:end;margin-bottom:var(--s7)}
-.aba-moldes .topo-txt p{color:var(--soft)}
-.estilos{margin-top:var(--s9)}
-.estilos-cab{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s5);flex-wrap:wrap;margin-bottom:var(--s5)}
-.estilos-cab h3{font-size:var(--t-xl)}
-.estilos-cab{flex-direction:column;align-items:flex-start;gap:var(--s4);margin-bottom:var(--s7)}
-.aprende{font-size:var(--t-2xl)!important;max-width:24ch;line-height:1.12}
-.aprende em{font-style:normal;text-transform:uppercase;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
-.estilos-cab p{color:var(--mut);font-size:var(--t-sm);max-width:52ch}
-.fita{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--s5) var(--s3)}
-.fita figure{margin:0}
-.fita video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r-media);background:var(--chip)}
-.fita figcaption{margin-top:var(--s2);font-size:var(--t-xs);color:var(--soft)}
-
-/* painel */
-.aba-painel{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.aba-painel .tela{background:var(--bg)}
-.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6);margin-top:var(--s7);padding-top:var(--s6);border-top:1px solid var(--line)}
-.tres h3{font-size:var(--t-md);font-weight:600;letter-spacing:-.01em}
-.tres p{margin-top:var(--s2);font-size:var(--t-sm);color:var(--mut)}
-
-/* como funciona */
-.como{padding:var(--s10) 0}
-.como-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s8)}
-.como h2{font-size:var(--t-2xl)}
-.chat{border:1px solid var(--line);border-radius:var(--r-box);background:var(--panel);padding:var(--s5);display:grid;gap:var(--s3);font-size:var(--t-sm)}
-.chat .msg{max-width:78%;padding:10px 14px;border-radius:12px;line-height:1.45}
-.chat .eu{justify-self:end;background:var(--chip);border:1px solid var(--line)}
-.chat .ia{background:transparent;color:var(--soft);padding-left:0}
-.chat code{font-family:var(--f-mono);font-size:.92em;color:var(--ink)}
-.passos{margin-top:var(--s6);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}
-.passos div{border-top:1px solid var(--line);padding-top:var(--s4)}
-.passos b{display:block;font-weight:600}
-.passos p{margin-top:6px;font-size:var(--t-sm);color:var(--mut)}
-
-/* pra quem é */
-.quem{padding:0 0 var(--s10)}
-.quem-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--r-box);overflow:hidden}
-.quem-grid>div{padding:var(--s6)}
-.quem-grid>div+div{border-left:1px solid var(--line);background:var(--panel)}
-.quem h3{font-size:var(--t-lg)}
-.quem ul{list-style:none;margin:var(--s4) 0 0;padding:0;display:grid;gap:var(--s3);color:var(--soft);font-size:var(--t-sm)}
-.quem li{padding-left:22px;position:relative}
-.quem .sim li::before{content:'+';position:absolute;left:0;font-family:var(--f-mono);color:var(--ink)}
-.quem .nao li::before{content:'–';position:absolute;left:0;font-family:var(--f-mono);color:var(--mut)}
-
-/* autor */
-.autor{padding:var(--s9) 0;border-top:1px solid var(--line)}
-.autor-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s8);align-items:center}
-.autor blockquote{margin:0;font-size:var(--t-2xl);font-weight:500;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
-.autor cite{display:block;margin-top:var(--s5);font-style:normal;font-size:var(--t-sm);color:var(--mut)}
-.autor .numeros{display:grid;gap:var(--s4)}
-.autor .numeros div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);border-bottom:1px solid var(--line);padding-bottom:var(--s3)}
-.autor .numeros b{font-family:var(--f-mono);font-size:var(--t-xl);font-weight:500}
-.autor .numeros span{font-size:var(--t-sm);color:var(--mut);text-align:right}
-
-/* oferta */
-.oferta{padding:var(--s10) 0;background:var(--ink);color:var(--acink)}
-.oferta-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s8);align-items:start}
-.oferta h2{font-size:var(--t-3xl)}
-.oferta .inclui{list-style:none;margin:var(--s6) 0 0;padding:0;display:grid;gap:0}
-.oferta .inclui li{padding:var(--s3) 0;border-top:1px solid #D4D4D4;display:flex;justify-content:space-between;gap:var(--s4)}
-.oferta .inclui li span{color:#5C5C5C;font-size:var(--t-sm);text-align:right}
-@media (min-width:901px){.oferta .inclui li{white-space:nowrap}}
-.caixa{background:var(--bg);color:var(--ink);border-radius:var(--r-box);padding:var(--s6)}
-.caixa .de{font-size:var(--t-sm);color:var(--mut)}
-.caixa .valor{margin-top:var(--s2);font-size:clamp(3rem,6vw,4.4rem);font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-.caixa .valor small{font-size:.38em;font-weight:500;letter-spacing:0;color:var(--mut);margin-right:6px;vertical-align:.95em}
-.caixa .parc{margin-top:var(--s2);font-size:var(--t-lg);color:var(--soft)}
-.caixa .btn{margin-top:var(--s6);width:100%;justify-content:center;padding:18px}
-.caixa .garantia{margin-top:var(--s5);padding-top:var(--s5);border-top:1px solid var(--line);font-size:var(--t-sm);color:var(--soft)}
-.caixa .garantia b{color:var(--ink)}
-
-/* faq */
-.faq{padding:var(--s10) 0 calc(var(--s10) + 40px)}
-.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s8)}
-.faq h2{font-size:var(--t-2xl)}
-details{border-top:1px solid var(--line)}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;padding:var(--s5) 40px var(--s5) 0;position:relative;font-weight:600;font-size:var(--t-md)}
-summary::-webkit-details-marker{display:none}
-summary::after{content:'+';position:absolute;right:4px;top:50%;transform:translateY(-50%);font-family:var(--f-mono);color:var(--mut);font-weight:400;font-size:1.3rem}
-details[open] summary::after{content:'–'}
-details p{padding:0 0 var(--s5);color:var(--soft);max-width:64ch}
-
-/* final */
-.final{padding:var(--s10) 0;border-top:1px solid var(--line);text-align:center}
-.final h2{font-size:var(--t-3xl);max-width:16ch;margin:0 auto}
-.final p{margin:var(--s5) auto 0;color:var(--soft);max-width:44ch}
-.final .btn{margin-top:var(--s6)}
-footer{border-top:1px solid var(--line);padding:var(--s6) 0;font-size:var(--t-xs);color:var(--mut)}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap}
-footer .logo{font-size:20px;color:var(--mut)}
-
-/* barra de compra no celular */
-.barra{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;align-items:center;justify-content:space-between;gap:var(--s3);padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(10,10,10,.97);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s ease}
-.barra.on{transform:none}
-.barra b{font-size:var(--t-lg)}
-.barra span{display:block;font-size:var(--t-xs);color:var(--mut)}
-.barra .btn{padding:12px 18px;font-size:15px}
-
-/* entrada ao rolar */
-.rv{opacity:0;transform:scale(.82);transition:opacity .7s ease,transform 1s cubic-bezier(.16,1,.3,1)}
-.rv.vis{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;filter:none;transform:none;transition:none}.btn .seta,.abas a::after,.barra{transition:none}}
-
-
-/* bloco padrão: título grande em 2 linhas + print embaixo */
-.bloco{padding:var(--s10) 0 0}
-.bloco .cab{margin-bottom:var(--s7);display:flex;flex-direction:column;gap:var(--s4)}
-.bloco h2{font-size:var(--t-2xl);max-width:none;line-height:1.12}
-.bloco h2 em{font-style:normal;text-transform:uppercase;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
-.bloco .cab p{color:var(--mut);font-size:var(--t-md);max-width:60ch}
-.bloco .cab p b{color:var(--ink);font-weight:600}
-.bloco .chat{max-width:760px}
-.quem{padding-top:var(--s10)!important}
-
-
-/* ---- brilho da logo + feixe de luz nos botões de comprar ---- */
-.logo-hero{position:relative;isolation:isolate;animation:logo-brilho 4.8s ease-in-out infinite}
-.logo-hero::before{content:'';position:absolute;z-index:-1;left:50%;top:52%;width:1.9em;height:1.1em;transform:translate(-50%,-50%);
-  background:radial-gradient(closest-side,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,transparent);animation:halo 4.8s ease-in-out infinite;pointer-events:none}
-.logo-hero .li svg{animation:estrela 9.6s ease-in-out infinite;transform-origin:50% 50%}
-@keyframes logo-brilho{0%,100%{filter:drop-shadow(0 0 6px rgba(255,255,255,.18)) drop-shadow(0 0 22px rgba(255,255,255,.08))}
-  50%{filter:drop-shadow(0 0 12px rgba(255,255,255,.42)) drop-shadow(0 0 48px rgba(255,255,255,.18))}}
-@keyframes halo{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
-/* ciclo 1 gira pra esquerda, ciclo 2 pra direita (a estrela tem 4 pontas: 90° = volta ao desenho inicial) */
-@keyframes estrela{0%{transform:translate(-50%,-50%) scale(1) rotate(0deg)}25%{transform:translate(-50%,-50%) scale(1.18) rotate(-45deg)}50%{transform:translate(-50%,-50%) scale(1) rotate(-90deg)}75%{transform:translate(-50%,-50%) scale(1.18) rotate(-45deg)}100%{transform:translate(-50%,-50%) scale(1) rotate(0deg)}}
-.btn-pri{position:relative;overflow:hidden;isolation:isolate;background:#F2F2F2;animation:btn-aura 4.2s ease-in-out infinite}
-.btn-pri::after{content:'';position:absolute;z-index:1;top:-20%;bottom:-20%;left:-60%;width:42%;pointer-events:none;transform:skewX(-22deg);
-  background:linear-gradient(90deg,transparent,rgba(0,0,0,.07) 30%,#fff 50%,rgba(0,0,0,.07) 70%,transparent);animation:feixe 4.2s ease-in-out infinite}
-.btn-pri>*{position:relative;z-index:2}
-@keyframes feixe{0%,62%{left:-60%}88%,100%{left:125%}}
-@keyframes btn-aura{0%,60%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}78%{box-shadow:0 0 22px 2px rgba(255,255,255,.28)}}
-@media (prefers-reduced-motion:reduce){.logo-hero,.logo-hero::before,.logo-hero .li svg,.btn-pri,.btn-pri::after{animation:none}}
-
-
-/* ---- pop-up do checkout ---- */
-.ck{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:var(--s5);background:rgba(0,0,0,.72)}
-.ck.on{display:flex;animation:ck-fundo .25s ease-out}
-.ck-box{position:relative;width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:var(--s7) var(--s6) var(--s6);
-  box-shadow:0 30px 80px -20px rgba(0,0,0,.9);animation:ck-entra .3s ease-out}
-.ck-x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:var(--mut);font-size:22px;line-height:1;cursor:pointer}
-.ck-x:hover{color:var(--ink);background:var(--chip)}
-.ck .logo{display:flex;justify-content:center;font-size:52px;margin:0 auto var(--s6)}
-.ck form{display:grid;gap:var(--s4)}
-.ck label{display:grid;gap:6px;font-size:var(--t-sm);color:var(--soft);font-weight:500}
-.ck input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:500 1rem/1.2 var(--f-txt);color:var(--ink);outline:none;transition:border-color .2s ease}
-.ck input::placeholder{color:#5c5c5c}
-.ck input:focus{border-color:var(--ink)}
-.ck input[aria-invalid="true"]{border-color:#E5484D}
-.ck .erro{min-height:1.2em;margin:-4px 0 0;font-size:var(--t-xs);color:#E5484D}
-.ck .btn{margin-top:var(--s2);width:100%;justify-content:center;padding:17px}
-.ck .seguro{margin-top:var(--s4);text-align:center;font-size:var(--t-xs);color:var(--mut)}
-@keyframes ck-fundo{from{opacity:0}to{opacity:1}}
-@keyframes ck-entra{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.ck.on,.ck-box{animation:none}}
-body.ck-aberto{overflow:hidden}
-.ck .btn-pri{animation:btn-aura 2.8s ease-in-out .3s infinite}
-.ck .btn-pri::after{animation:feixe-ck 2.8s ease-in-out .3s infinite}
-@keyframes feixe-ck{0%{left:-60%}38%,100%{left:125%}}
-@media (prefers-reduced-motion:reduce){.ck .btn-pri,.ck .btn-pri::after{animation:none}}
-
-
-.x12{font-size:.68em;font-weight:500;margin-right:.18em;letter-spacing:0;vertical-align:baseline}
-.caixa .valor .x12{font-size:.4em;color:var(--soft);vertical-align:.55em;margin-right:.12em}
-
-.faq .custos{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px;color:var(--soft)}
-.faq .custos b{color:var(--ink)}
-.faq details p+p{margin-top:10px}
-
-.top .btn-pri,.top .btn-pri::after{animation:none}
-.top-acoes{display:flex;gap:10px;align-items:center;margin-left:auto}
-.top-acoes .btn{margin-left:0}
-.btn-ig{gap:8px}.btn-ig .ig{width:17px;height:17px}
-.top .btn{padding:11px 18px;font-size:.9rem}
-.faq-ig{margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:var(--s4);align-items:center;justify-content:space-between}
-.faq-ig p{color:var(--soft)}
-@media (max-width:760px){.top .btn-ig span{display:none}.top .btn-ig{padding:11px}}
-
-/* entrada do topo: poeira de luz forma a estrela (#7) — animada por JS logo abaixo do hero */
-.hero.intro .logo-hero,.hero.intro h1,.hero.intro .lead,.hero.intro .cadeia li,.hero.intro .acoes{opacity:0}
-.hero .logo-hero:not(.halo-on)::before{opacity:0!important}
-.logo-hero .L{display:inline-block}
-/* giro da estrela e pulso do brilho só começam quando a entrada termina (sem pulo) */
-.logo-hero.espera-st .li svg{animation:none!important}
-.logo-hero.espera-br{animation:none!important}
-.logo-hero .fx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:12%;height:1.25em;pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.1) 20%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.1) 80%,transparent);
-  filter:blur(6px);mix-blend-mode:screen;opacity:0}
-.logo-hero .ry{position:absolute;left:50%;top:50%;width:1em;height:2px;transform-origin:0 50%;pointer-events:none;
-  background:linear-gradient(90deg,rgba(255,255,255,.95),transparent);filter:blur(1px);opacity:0}
-
-/* botão de compra do topo: maior, verde, brilho verde e feixe */
-.hero h1{max-width:none;font-size:clamp(1.9rem,3.45vw,3.2rem)}
-.hero .acoes .btn-pri{background:#39FF6A;color:#03200C;font-size:1.25rem;padding:20px 40px;gap:12px;
-  animation:btn-verde 3.2s ease-in-out infinite;box-shadow:0 0 0 1px rgba(57,255,106,.5),0 0 26px rgba(57,255,106,.45)}
-.hero .acoes .btn-pri:hover{background:#5CFF85}
-.hero .acoes .btn-pri::after{animation:feixe 3.2s ease-in-out infinite;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25) 30%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.25) 70%,transparent)}
-@keyframes btn-verde{0%,100%{box-shadow:0 0 0 1px rgba(57,255,106,.5),0 0 22px rgba(57,255,106,.35),0 0 60px rgba(57,255,106,.12)}50%{box-shadow:0 0 0 1px rgba(120,255,150,.8),0 0 36px rgba(57,255,106,.65),0 0 90px rgba(57,255,106,.28)}}
-.hero .preco-mini{font-size:1.2rem}
-.hero .preco-mini b{font-size:1.45rem}
-@media (prefers-reduced-motion:reduce){.hero .acoes .btn-pri,.hero .acoes .btn-pri::after{animation:none}}
-
-/* botões de compra discretos entre as seções */
-.mini-cta{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:44px}
-.btn-mini{background:transparent;color:#F5F5F5;border:1px solid rgba(57,255,106,.55);padding:12px 24px;font-size:.98rem;gap:10px;
-  box-shadow:0 0 18px rgba(57,255,106,.12);transition:background .2s,border-color .2s,box-shadow .2s}
-.btn-mini:hover{background:rgba(57,255,106,.1);border-color:#39FF6A;box-shadow:0 0 26px rgba(57,255,106,.3)}
-.btn-mini .seta{color:#39FF6A}
-.btn-mini:hover .seta{transform:translateX(3px)}
-.mini-preco{font-size:.92rem;color:var(--mut)}.mini-preco b{color:var(--ink);font-weight:600}
-@media (max-width:760px){.mini-cta{margin-top:28px;gap:10px;flex-direction:column}}
-
-.btn-faq{white-space:nowrap}
-html{scroll-behavior:smooth}
-#faq{scroll-margin-top:80px}
-@media (max-width:760px){.top .btn-faq{padding:11px 12px;font-size:.82rem}}
-.btn-faq .faq-c{display:none}
-.top .btn{white-space:nowrap}
-@media (max-width:520px){.btn-faq .faq-l{display:none}.btn-faq .faq-c{display:inline}.top .top-acoes{gap:6px}.top .btn{padding:10px 12px;font-size:.8rem}.top .btn-ig{padding:10px}}
-
-/* respiro entre a print do Painel e a oferta (fundo claro) */
-#painel{padding-bottom:calc(var(--s10) - 40px) !important}
-
-/* borda branca arredondada nas prints */
-img.tela{border:3px solid #F5F5F5 !important;border-radius:18px !important;box-shadow:none !important}
-@media (max-width:760px){img.tela{border-width:2px !important;border-radius:12px !important}}
-
-/* responsivo */
-@media (max-width:1000px){
-  .hero-grid,.split,.split.inv,.aba-moldes .topo-txt,.como-grid,.autor-grid,.oferta-grid,.faq-grid{grid-template-columns:1fr;gap:var(--s6)}
-  .split.inv .txt{order:0}
-  .fita{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .trilha ol{grid-template-columns:repeat(2,1fr)}
-  .trilha li:nth-child(3){border-left:0}
-  .trilha li:nth-child(n+3){border-top:1px solid var(--line)}
-}
-@media (max-width:720px){
-  :root{--s9:64px;--s10:80px}
-  .abas{display:none}
-  .hero{padding-top:var(--s7)}
-  .hero .lead{font-size:var(--t-md)}
-  .tres,.passos{grid-template-columns:1fr;gap:var(--s5)}
-  .quem-grid{grid-template-columns:1fr}
-  .quem-grid>div+div{border-left:0;border-top:1px solid var(--line)}
-  .fita{grid-template-columns:repeat(14,58%);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1 * var(--s5));padding-right:var(--s5)}
-  .fita figure{scroll-snap-align:start}
-  .barra{display:flex}
-  footer{padding-bottom:96px}
-}
-
-/* ================= BLACK FRIDAY ================= */
-:root{--neon:#39FF6A;--neon-ink:#03200C;--corte:#FF3B47}
-body:not(.bf) .so-bf{display:none!important}
-body.bf .so-normal{display:none!important}
-body.bf{scroll-padding-top:112px}
-html:has(body.bf){scroll-padding-top:112px}
-body.bf #faq{scroll-margin-top:120px}
-@property --bfa{syntax:'<angle>';inherits:false;initial-value:0deg}
-
-/* faixa correndo no topo */
-.bf-faixa{position:relative;overflow:hidden;height:40px;background:var(--neon);color:var(--neon-ink);display:flex;align-items:center;
-  font:900 14px/1 var(--f-txt);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;box-shadow:0 0 30px rgba(57,255,106,.45)}
-.bf-trilho{display:flex;flex:none;white-space:nowrap;animation:bf-trilho 26s linear infinite}
-.bf-faixa:hover .bf-trilho{animation-play-state:paused}
-.bf-grupo{display:flex;align-items:center;gap:22px;padding-right:22px}
-.bf-grupo svg{width:13px;height:13px;flex:none;animation:bf-gira 2.4s linear infinite}
-.bf-grupo .cd{font-family:var(--f-mono);font-weight:500;background:var(--neon-ink);color:var(--neon);padding:5px 9px;border-radius:6px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
-.bf-faixa::after{content:'';position:absolute;top:0;bottom:0;left:-30%;width:22%;transform:skewX(-20deg);pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:bf-brilho 3.6s ease-in-out infinite}
-@keyframes bf-trilho{to{transform:translateX(-50%)}}
-@keyframes bf-gira{to{transform:rotate(360deg)}}
-@keyframes bf-brilho{0%,55%{left:-30%}100%{left:130%}}
-
-/* cartão do hero (logo no começo, acima da logo) */
-body.bf .hero{padding-top:var(--s6)}
-.bf-card{position:relative;margin:0 auto var(--s7);padding:2px;border-radius:24px;max-width:980px;width:100%;text-align:left;
-  background:conic-gradient(from var(--bfa),rgba(57,255,106,.15),var(--neon),#fff,var(--neon),rgba(57,255,106,.15) 40%,rgba(57,255,106,.15));
-  animation:bf-borda 4s linear infinite,bf-aura 2.4s ease-in-out infinite}
-.bf-card-in{border-radius:22px;padding:18px 26px;background:radial-gradient(120% 160% at 30% 0%,#0f2a17 0%,#0b130d 45%,#0A0A0A 100%);
-  display:flex;align-items:center;justify-content:space-between;gap:24px}
-.bf-esq{display:grid;gap:10px;justify-items:start}
-@keyframes bf-borda{to{--bfa:360deg}}
-@keyframes bf-aura{0%,100%{box-shadow:0 0 26px rgba(57,255,106,.25),0 0 80px rgba(57,255,106,.08)}50%{box-shadow:0 0 44px rgba(57,255,106,.5),0 0 120px rgba(57,255,106,.18)}}
-.bf-tag{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 14px;border-radius:999px;background:#fff;color:#000;
-  font:900 14px/1 var(--f-txt);letter-spacing:.22em;text-transform:uppercase}
-.bf-tag .pt{width:9px;height:9px;border-radius:50%;background:var(--corte);box-shadow:0 0 0 0 rgba(255,59,71,.7);animation:bf-pt 1.2s ease-out infinite}
-@keyframes bf-pt{0%{box-shadow:0 0 0 0 rgba(255,59,71,.7)}100%{box-shadow:0 0 0 10px rgba(255,59,71,0)}}
-.bf-tag::after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:30%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(57,255,106,.7),transparent);animation:bf-brilho 2.8s ease-in-out infinite}
-.bf-oferta{display:flex;align-items:center;gap:18px;line-height:1}
-.bf-pct{font:900 clamp(3rem,5vw,4.4rem)/.9 var(--f-txt);letter-spacing:-.04em;color:var(--neon);
-  text-shadow:0 0 18px rgba(57,255,106,.75),0 0 46px rgba(57,255,106,.35);animation:bf-neon 5s linear infinite}
-@keyframes bf-neon{0%,18%,22%,60%,63%,100%{opacity:1}20%,61.5%{opacity:.35}}
-.bf-sep{width:2px;align-self:stretch;background:linear-gradient(transparent,rgba(57,255,106,.7),transparent)}
-.bf-reais{display:grid;text-align:left;gap:5px}
-.bf-reais b{font:900 clamp(1.8rem,3vw,2.5rem)/1 var(--f-txt);letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
-.bf-reais>span{font:800 .85rem/1 var(--f-txt);letter-spacing:.16em;text-transform:uppercase;color:var(--neon)}
-.bf-dir{display:grid;gap:10px;justify-items:center}
-.bf-leg{font-size:var(--t-xs);color:var(--soft);letter-spacing:.04em}
-.bf-leg b{color:#fff}
-@media (max-width:900px){
-  .bf-card-in{flex-direction:column;gap:16px;padding:18px 14px 16px}
-  .bf-esq{justify-items:center}
-  .bf-leg{text-align:center}
-}
-
-/* contador em blocos */
-.bf-cd{display:flex;align-items:flex-start;justify-content:center;gap:8px}
-.bf-cd .u{display:grid;justify-items:center;gap:6px}
-.bf-cd .u b{display:flex;justify-content:center;min-width:74px;padding:12px 8px 10px;border-radius:14px;background:#050505;border:1px solid rgba(57,255,106,.35);
-  font:500 2.4rem/1 var(--f-mono);color:var(--neon);text-shadow:0 0 14px rgba(57,255,106,.6);overflow:hidden;box-shadow:inset 0 -18px 24px -18px rgba(57,255,106,.25)}
-.bf-cd .d{display:inline-block;width:.62em;text-align:center}
-.bf-cd .d.vira{animation:bf-vira .45s cubic-bezier(.2,1.4,.4,1)}
-@keyframes bf-vira{from{transform:translateY(-80%) scale(.7);opacity:0;filter:blur(4px)}to{transform:none;opacity:1;filter:none}}
-.bf-cd .u small{font:700 .68rem/1 var(--f-txt);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-.bf-cd .sep{font:500 2rem/1 var(--f-mono);color:var(--neon);padding-top:14px;font-style:normal;animation:bf-pisca 1s steps(1) infinite}
-@keyframes bf-pisca{50%{opacity:.25}}
-.bf-cd .u-s b{border-color:var(--neon)}
-.bf-cd .u-s.bate b{animation:bf-bate .5s ease-out}
-@keyframes bf-bate{0%{box-shadow:0 0 0 0 rgba(57,255,106,.8),inset 0 -18px 24px -18px rgba(57,255,106,.25);transform:scale(1.07)}100%{box-shadow:0 0 0 14px rgba(57,255,106,0),inset 0 -18px 24px -18px rgba(57,255,106,.25);transform:none}}
-
-/* preço riscado */
-.bf-risco{position:relative;display:inline-block;color:var(--mut);font-weight:500;text-decoration:none}
-.bf-risco::after{content:'';position:absolute;left:-4%;right:-4%;top:52%;height:2px;background:var(--corte);border-radius:2px;transform:rotate(-8deg) scaleX(0);transform-origin:left;
-  box-shadow:0 0 8px rgba(255,59,71,.7);animation:bf-risca .6s cubic-bezier(.6,0,.3,1) .9s forwards}
-@keyframes bf-risca{to{transform:rotate(-8deg) scaleX(1)}}
-.hero .preco-mini.so-bf{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;justify-content:center}
-.hero .preco-mini .bf-novo{color:var(--neon);text-shadow:0 0 12px rgba(57,255,106,.5)}
-.mini-preco .bf-novo{color:var(--neon)}
-.bf-chip{display:inline-block;font:800 .72rem/1 var(--f-txt);letter-spacing:.12em;text-transform:uppercase;background:var(--neon);color:var(--neon-ink);padding:5px 8px;border-radius:6px;vertical-align:.12em}
-
-/* caixa de pagamento */
-body.bf .oferta{overflow-x:clip}
-body.bf .caixa{position:relative;border:2px solid var(--neon);animation:bf-caixa 2.4s ease-in-out infinite}
-@keyframes bf-caixa{0%,100%{box-shadow:0 0 0 0 rgba(57,255,106,0),0 20px 60px -20px rgba(57,255,106,.45)}50%{box-shadow:0 0 0 6px rgba(57,255,106,.18),0 20px 80px -10px rgba(57,255,106,.7)}}
-.bf-selo{position:absolute;top:-26px;right:-18px;z-index:3;display:grid;justify-items:center;padding:12px 16px 10px;border-radius:16px;background:var(--neon);color:var(--neon-ink);
-  font:900 .72rem/1 var(--f-txt);letter-spacing:.16em;text-transform:uppercase;box-shadow:0 10px 30px -6px rgba(0,0,0,.45),0 0 30px rgba(57,255,106,.6);
-  transform:rotate(9deg);animation:bf-selo 2.2s ease-in-out infinite}
-.bf-selo b{font-size:2.3rem;letter-spacing:-.04em;line-height:.95;margin-top:3px}
-@keyframes bf-selo{0%,100%{transform:rotate(9deg) scale(1)}50%{transform:rotate(4deg) scale(1.08)}}
-.caixa .bf-antes{margin-top:var(--s3);font-size:var(--t-lg);color:var(--soft)}
-.caixa .valor .bf-novo{color:var(--neon);text-shadow:0 0 22px rgba(57,255,106,.45)}
-.caixa .parc s{margin-left:6px}
-.bf-eco{margin-top:var(--s4);display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(57,255,106,.12);border:1px solid rgba(57,255,106,.5);
-  color:#fff;font-weight:600;font-size:var(--t-md)}
-.bf-eco b{color:var(--neon);font-weight:800}
-.bf-cd-box{margin-top:var(--s5);padding:var(--s4);border-radius:16px;background:#050505;border:1px solid var(--line);display:grid;gap:12px;justify-items:center}
-.bf-cd-box>p{font:700 .78rem/1 var(--f-txt);letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
-.bf-cd-box>p i{font-style:normal;color:var(--corte)}
-.caixa .bf-cd .u b{min-width:62px;font-size:2rem;padding:10px 6px 8px}
-.caixa .bf-cd .sep{font-size:1.6rem;padding-top:11px}
-body.bf .caixa .btn-pri{background:var(--neon);color:var(--neon-ink);font-size:1.15rem;animation:btn-verde 3.2s ease-in-out infinite}
-body.bf .caixa .btn-pri:hover{background:#5CFF85}
-body.bf .caixa .btn-pri::after{animation:feixe 3.2s ease-in-out infinite;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25) 30%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.25) 70%,transparent)}
-.bf-confete{position:absolute;width:8px;height:12px;border-radius:2px;pointer-events:none;z-index:4}
-
-/* pop-up do checkout e barra do celular */
-.ck-bf{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:-8px 0 var(--s5);padding:10px 12px;border-radius:12px;
-  background:rgba(57,255,106,.1);border:1px solid rgba(57,255,106,.55);font-size:var(--t-sm);color:#fff;text-align:center;animation:bf-aura 2.4s ease-in-out infinite}
-.ck-bf b{color:var(--neon)}
-.ck-bf .cd{font-family:var(--f-mono);color:var(--neon)}
-body.bf .ck .logo{margin-bottom:var(--s5)}
-body.bf .ck .btn-pri,body.bf .barra .btn-pri{background:var(--neon);color:var(--neon-ink)}
-body.bf .barra{border-top:2px solid var(--neon);box-shadow:0 -10px 30px -10px rgba(57,255,106,.5)}
-.barra .bf-novo{color:var(--neon)}
-.barra b span{display:inline-block}
-.barra .bf-risco{font-size:.8rem;margin-right:4px}
-.barra span.so-bf b{font-family:var(--f-mono);color:var(--neon);font-size:inherit;font-weight:500}
-
-@media (max-width:720px){
-  .bf-faixa{height:34px;font-size:12px}
-  .bf-oferta{gap:14px}
-  .bf-tag{font-size:12px;letter-spacing:.18em}
-  .bf-cd{gap:4px}
-  .bf-cd .u b{min-width:58px;font-size:1.8rem;padding:10px 4px 8px;border-radius:12px}
-  .bf-cd .sep{font-size:1.4rem;padding-top:11px}
-  .caixa .bf-cd .u b{min-width:56px;font-size:1.7rem}
-  .bf-selo{right:-6px;top:-30px}
-}
-@media (prefers-reduced-motion:reduce){.bf-trilho,.bf-card,.bf-pct,.bf-selo,body.bf .caixa,.ck-bf,.bf-faixa::after,.bf-tag::after{animation:none}}
-</style>
-<style id="igdm-css">
-.igdm{position:fixed;right:24px;bottom:24px;z-index:90;display:flex;align-items:center;gap:12px;text-decoration:none;-webkit-tap-highlight-color:transparent;animation:igdm-in .7s cubic-bezier(.16,1,.3,1) 1.1s both;transition:bottom .35s cubic-bezier(.16,1,.3,1)}
-.igdm-txt{display:block;white-space:nowrap;line-height:1;transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s,background .25s}
-.igdm-bola{position:relative;flex:0 0 auto;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
-.igdm-ig{position:relative;z-index:2;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2}
-.igdm-ig .igdm-pt{fill:currentColor;stroke:none}
-.igdm:hover .igdm-bola,.igdm:focus-visible .igdm-bola{transform:scale(1.08)}
-.igdm:hover .igdm-txt,.igdm:focus-visible .igdm-txt{transform:translateX(-4px)}
-@keyframes igdm-in{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
-@media (max-width:640px){
-  .igdm{right:14px;bottom:14px;gap:8px}
-  .igdm-txt{font-size:13px!important;padding:11px 14px!important}
-  .igdm-bola{width:54px;height:54px}
-  .igdm-ig{width:25px;height:25px}
-}
-@media (prefers-reduced-motion:reduce){.igdm,.igdm *,.igdm *::before,.igdm *::after{animation:none!important;transition:none!important}}
-
-.igdm-txt{font-family:var(--f-txt);font-size:15px;font-weight:500;letter-spacing:-.005em;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:15px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.55)}
-.igdm:hover .igdm-txt{border-color:#3a3a3a;background:var(--chip)}
-.igdm-bola{background:var(--ink);color:var(--acink);box-shadow:0 10px 30px rgba(0,0,0,.6);animation:igdm-anel 3.2s ease-out 2s infinite}
-.igdm-estrela{position:absolute;z-index:3;top:-3px;right:-3px;width:17px;height:17px;color:var(--ink);filter:drop-shadow(0 0 6px rgba(255,255,255,.55));animation:igdm-estrela 4.8s ease-in-out infinite}
-@keyframes igdm-anel{0%{box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 0 rgba(245,245,245,.32)}70%,100%{box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 16px rgba(245,245,245,0)}}
-@keyframes igdm-estrela{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(90deg) scale(.78)}}
-@media (max-width:720px){body:has(.barra.on) .igdm{bottom:calc(94px + env(safe-area-inset-bottom))}}
+/* desempenho: o que está fora da tela fica pausado */
+.fora,.fora *,.fora *::before,.fora *::after,.fora::before,.fora::after{animation-play-state:paused!important}
+.equipe,.quem,.faq,.fim{content-visibility:auto;contain-intrinsic-size:auto 900px}
+@media (prefers-reduced-motion:reduce){.js .rv,.js .p3d .tela{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<script>var BF_FIM=new Date('2026-11-27T23:59:59-03:00').getTime();if(Date.now()<BF_FIM)document.body.classList.add('bf');</script>
 
+<style>
+.top{position:sticky;top:0;z-index:40;background:rgba(7,8,12,.72);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--linha)}
+.top .wrap{height:66px;display:flex;align-items:center;gap:36px}
+.menu{display:flex;gap:26px}
+.menu a{position:relative;text-decoration:none;font-size:.93rem;font-weight:500;color:var(--mudo);transition:color .15s}
+.menu a::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:1.5px;background:var(--lume);transform:scaleX(0);transition:transform .25s}
+.menu a:hover{color:var(--branco)}
+.menu a:hover::after{transform:scaleX(1)}
+.top-acoes{margin-left:auto;display:flex;align-items:center;gap:10px}
+.top .btn{padding:11px 16px;font-size:.9rem}
+.top .btn-pri{box-shadow:0 3px 0 #464D7A}
+@media (max-width:1000px){.menu{display:none}}
+@media (max-width:720px){.top .btn-sec span{display:none}.top .btn-sec{padding:10px}}
+@media (max-width:420px){.top .wrap{gap:12px}.top .btn{padding:10px 12px;font-size:.84rem}.top .logo{font-size:23px}}
+</style>
 <header class="top">
-  <a class="bf-faixa so-bf" href="#oferta" aria-label="Black Friday: 20% de desconto, R$187 a menos"><div class="bf-trilho"><div class="bf-grupo" aria-hidden="true"><span>Black Friday</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>20% OFF</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>-R$187 de desconto</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>Acaba em <span class="cd" data-cd="curto">--</span></span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></div><div class="bf-grupo" aria-hidden="true"><span>Black Friday</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>20% OFF</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>-R$187 de desconto</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>Acaba em <span class="cd" data-cd="curto">--</span></span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></div><div class="bf-grupo" aria-hidden="true"><span>Black Friday</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>20% OFF</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>-R$187 de desconto</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>Acaba em <span class="cd" data-cd="curto">--</span></span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></div><div class="bf-grupo" aria-hidden="true"><span>Black Friday</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>20% OFF</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>-R$187 de desconto</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>Acaba em <span class="cd" data-cd="curto">--</span></span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></div><div class="bf-grupo" aria-hidden="true"><span>Black Friday</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>20% OFF</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>-R$187 de desconto</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>Acaba em <span class="cd" data-cd="curto">--</span></span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></div><div class="bf-grupo" aria-hidden="true"><span>Black Friday</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>20% OFF</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>-R$187 de desconto</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>Acaba em <span class="cd" data-cd="curto">--</span></span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></div><div class="bf-grupo" aria-hidden="true"><span>Black Friday</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>20% OFF</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>-R$187 de desconto</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>Acaba em <span class="cd" data-cd="curto">--</span></span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></div><div class="bf-grupo" aria-hidden="true"><span>Black Friday</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>20% OFF</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>-R$187 de desconto</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>Acaba em <span class="cd" data-cd="curto">--</span></span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></div></div></a>
   <div class="wrap">
-    <a class="logo" href="#topo" aria-label="lumeo">lume<span class="li" id="logo-i">o<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></span></a>
-    <nav class="abas" aria-label="Abas do Lumeo">
-      <a href="#ideias">Ideias</a>
-      <a href="#moldes">Moldes</a>
-      <a href="#upload">Upload</a>
-      <a href="#painel">Painel</a>
+    <a class="logo marca" href="#topo" aria-label="lumeo, voltar ao início">lume<span class="li">o<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></span></a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#como">Como funciona</a>
+      <a href="#estilos">Estilos de edição</a>
+      <a href="#oferta">Preço</a>
+      <a href="#faq">Dúvidas</a>
     </nav>
     <div class="top-acoes">
-      <a class="btn btn-sec btn-faq" href="#faq"><span class="faq-l">Perguntas Frequentes</span><span class="faq-c">FAQ</span></a>
-      <a class="btn btn-sec btn-ig" href="https://www.instagram.com/palhacooculto/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span>Suporte Instagram</span></a>
-      <a class="btn btn-pri" href="#oferta" data-cta><span>Quero o Lumeo</span></a>
+      <a class="btn btn-sec" href="https://wa.me/5515998038280" target="_blank" rel="noopener" aria-label="Suporte no WhatsApp"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Suporte</span></a>
+      <a class="btn btn-pri" href="#oferta" data-cta>Quero o Lumeo</a>
     </div>
   </div>
 </header>
 
 <main id="topo">
 
-<section class="hero intro">
+<style>
+.hero{position:relative;text-align:center;padding:80px 0 110px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(42% 38% at 50% 22%,rgba(169,180,255,.14),transparent 70%),radial-gradient(70% 50% at 50% 0%,rgba(255,255,255,.06),transparent 70%),var(--noite)}
+.hero::after{content:'';position:absolute;inset:auto 0 0;height:46%;z-index:-1;pointer-events:none;
+  background:linear-gradient(rgba(169,180,255,.07) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(169,180,255,.07) 1px,transparent 1px) 0 0/56px 56px;
+  transform:perspective(500px) rotateX(62deg);transform-origin:bottom;-webkit-mask:linear-gradient(transparent,#000 70%);mask:linear-gradient(transparent,#000 70%);animation:chao 6s linear infinite}
+@keyframes chao{to{background-position:0 56px,0 0}}
+#poeira{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.luz-mouse{position:absolute;left:0;top:0;z-index:-1;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .8s ease;
+  background:radial-gradient(circle,rgba(200,208,255,.07),rgba(169,180,255,.025) 45%,transparent 70%);will-change:transform}
+.luz-mouse.on{opacity:1}
+
+/* logo escrito: lume + o com a estrela de luz dentro */
+.logo{display:inline-flex;align-items:center;font-family:Poppins,system-ui,sans-serif;font-weight:600;font-size:28px;line-height:1;letter-spacing:-.01em;color:var(--branco);text-decoration:none;white-space:nowrap}
+.logo .li{position:relative;display:inline-block}
+.logo .li svg{position:absolute;left:var(--sx,.32em);top:var(--sy,.555em);width:.2em;height:.2em;transform:translate(-50%,-50%)}
+.top .logo{font-size:27px}
+.logo-hero{position:relative;z-index:1;isolation:isolate;display:flex;justify-content:center;margin:0 auto;font-size:clamp(5.5rem,15vw,12rem);letter-spacing:-.035em;line-height:.9;text-shadow:0 0 6px rgba(200,208,255,.2),0 0 22px rgba(169,180,255,.1)}
+.logo-hero .li svg{filter:drop-shadow(0 0 6px rgba(200,208,255,.2));will-change:transform}
+.logo-glow{text-shadow:none}
+/* brilho pulsante numa camada própria: só a opacidade anima (leve pro navegador) */
+.logo-glow{position:absolute;left:0;right:0;z-index:0;pointer-events:none;filter:drop-shadow(0 0 12px rgba(200,208,255,.45)) drop-shadow(0 0 48px rgba(169,180,255,.22));opacity:0;animation:glowPulso 4.8s ease-in-out infinite;will-change:opacity}
+.logo-glow .li svg,.logo-glow .orbita{visibility:hidden}
+.logo-glow::before{display:none}
+@keyframes glowPulso{50%{opacity:1}}
+.logo-hero::before{content:'';position:absolute;z-index:-1;left:50%;top:52%;width:1.9em;height:1.1em;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,rgba(169,180,255,.2),rgba(169,180,255,.06) 55%,transparent);animation:halo-logo 4.8s ease-in-out infinite;pointer-events:none}
+.logo-hero .li svg{animation:estrela 9.6s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes logo-brilho{0%,100%{filter:drop-shadow(0 0 6px rgba(200,208,255,.2)) drop-shadow(0 0 22px rgba(169,180,255,.1))}50%{filter:drop-shadow(0 0 12px rgba(200,208,255,.45)) drop-shadow(0 0 48px rgba(169,180,255,.22))}}
+@keyframes halo-logo{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+@keyframes estrela{0%{transform:translate(-50%,-50%) scale(1) rotate(0deg)}25%{transform:translate(-50%,-50%) scale(1.18) rotate(-45deg)}50%{transform:translate(-50%,-50%) scale(1) rotate(-90deg)}75%{transform:translate(-50%,-50%) scale(1.18) rotate(-45deg)}100%{transform:translate(-50%,-50%) scale(1) rotate(0deg)}}
+/* entrada: um feixe de luz atravessa a logo e acende letra por letra; no o a estrela acende */
+.hero.intro .logo-hero,.hero.intro h1,.hero.intro .sub-h,.hero.intro .lead,.hero.intro .acoes{opacity:0}
+.hero .sub-h{margin:18px auto 0;font-size:clamp(1.3rem,2.4vw,1.75rem);font-weight:600;letter-spacing:-.02em;color:var(--lume)}
+.hero .logo-hero:not(.halo-on)::before{opacity:0!important}
+.logo-hero .L{display:inline-block}
+.logo-hero.espera-st .li svg{animation:none!important}
+.logo-hero.espera-br{animation:none!important}
+.logo-hero .fx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:12%;height:1.25em;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(200,208,255,.12) 20%,rgba(255,255,255,.95) 50%,rgba(200,208,255,.12) 80%,transparent);filter:blur(6px);mix-blend-mode:screen;opacity:0}
+.logo-hero .ry{position:absolute;left:50%;top:50%;width:1em;height:2px;transform-origin:0 50%;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.95),transparent);filter:blur(1px);opacity:0}
+
+/* órbitas 3D em volta da estrela */
+.orbita{position:absolute;left:var(--sx,.32em);top:var(--sy,.555em);width:0;height:0;perspective:900px;pointer-events:none}
+.anel{position:absolute;left:0;top:0;border:1px solid rgba(169,180,255,.28);border-radius:50%;opacity:0}
+.anel.a1{width:300px;height:300px;margin:-150px;animation:aparece 1s ease-out 2.4s forwards,gira1 14s linear infinite}
+.anel.a2{width:430px;height:430px;margin:-215px;border-color:rgba(255,255,255,.12);animation:aparece 1s ease-out 2.6s forwards,gira2 22s linear infinite}
+.anel.a3{width:190px;height:190px;margin:-95px;border-style:dashed;animation:aparece 1s ease-out 2.8s forwards,gira3 10s linear infinite}
+.anel::before{content:'';position:absolute;top:-3px;left:50%;width:6px;height:6px;border-radius:50%;background:var(--lume);box-shadow:0 0 10px var(--lume)}
+@keyframes gira1{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}}
+@keyframes gira2{from{transform:rotateX(64deg) rotateY(18deg) rotateZ(360deg)}to{transform:rotateX(64deg) rotateY(18deg) rotateZ(0)}}
+@keyframes gira3{from{transform:rotateY(70deg) rotateZ(0)}to{transform:rotateY(70deg) rotateZ(360deg)}}
+@keyframes aparece{to{opacity:1}}
+
+.hero h1{margin:56px auto 0;font-size:clamp(2.3rem,5.4vw,4.3rem);max-width:15ch;background:linear-gradient(180deg,#fff 30%,#AEB4D3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin:22px auto 0;font-size:clamp(1.08rem,1.5vw,1.25rem);line-height:1.55;color:var(--suave);max-width:54ch}
+.hero .acoes{margin-top:36px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.hero .acoes .btn{font-size:1.15rem;padding:19px 34px}
+.preco-linha{color:var(--mudo);font-size:.96rem}
+.preco-linha b{color:var(--branco);font-weight:600}
+footer .logo{font-size:20px;color:var(--mudo)}
+@media (max-width:720px){
+  .hero{padding:56px 0 80px}.hero h1{margin-top:40px}
+  .anel.a1{width:180px;height:180px;margin:-90px}.anel.a2{width:260px;height:260px;margin:-130px}.anel.a3{width:120px;height:120px;margin:-60px}
+}
+</style>
+<section class="hero intro" id="hero">
+  <span class="luz-mouse" id="luz-mouse" aria-hidden="true"></span>
+  <canvas id="poeira" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="bf-card so-bf"><div class="bf-card-in">
-      <div class="bf-esq">
-        <span class="bf-tag"><i class="pt"></i>Black Friday</span>
-        <p class="bf-oferta"><span class="bf-pct">-20%</span><span class="bf-sep"></span><span class="bf-reais"><b>-R$<span data-conta="187">187</span></b><span>de desconto</span></span></p>
-      </div>
-      <div class="bf-dir">
-        <div class="bf-cd" data-cd="grande"></div>
-        <p class="bf-leg">Acaba <b>sexta, 23:59</b>. Depois volta pro preço normal.</p>
-      </div>
-    </div></div>
-        <p class="logo logo-hero" aria-label="lumeo">lume<span class="li">o<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></span></p>
-    <h1>R$5.000 por mês. 30 minutos por dia. Sem gravar, sem editar.<br>Canais que postam sozinhos no YouTube.</h1>
-    <p class="lead">Um programa para canais no YouTube: acha o vídeo que já estourou no seu nicho e monta o vídeo inteiro no estilo do canal que você escolher.</p>
-    <ol class="cadeia" aria-label="Tudo que o Lumeo entrega pronto">
-      <li>Ideia</li><li>Roteiro</li><li>Narração</li><li>Edição</li><li>Capa</li><li>SEO</li><li>Upload</li>
-    </ol>
+    <p class="logo logo-hero" aria-label="lumeo">lume<span class="li">o<span class="orbita" aria-hidden="true"><span class="anel a1"></span><span class="anel a2"></span><span class="anel a3"></span></span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></span></p>
+    <h1>R$4.000 por mês.<br>1 hora por dia.<br>Zero edição.</h1>
+    <p class="sub-h">Canais Dark 100% Automáticos.</p>
+    <p class="lead">Um software que roda no seu computador e faz o trabalho de uma produtora inteira: acha o que já estourou no YouTube, escreve o roteiro, narra, edita, cria a thumbnail e deixa o upload pronto. Você só confere e aprova.</p>
     <div class="acoes">
-      <a class="btn btn-pri" href="#oferta" data-cta><span class="so-normal">Quero o Lumeo </span><span class="so-bf">Quero com 20% OFF </span><span class="seta" aria-hidden="true">→</span></a>
-      <p class="preco-mini so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</p>
-      <p class="preco-mini so-bf"><span class="bf-risco">12x R$97</span><b class="bf-novo"><small class="x12">12x</small>R$77,60</b><span>· ou R$750 à vista</span></p>
+      <a class="btn btn-pri" href="#oferta" data-cta>Quero o Lumeo <span class="seta" aria-hidden="true">→</span></a>
+      <p class="preco-linha"><b>12x de R$49,20</b> ou R$489,99 à vista · Acesso vitalício · 7 dias de garantia</p>
     </div>
   </div>
 </section>
 <script>
-// entrada do topo: um feixe de luz passa pela logo, acende letra por letra; na última (o) a estrela se acende com um flash
+// entrada do topo: um feixe de luz passa pela logo, acende letra por letra; no o a estrela acende com um flash
 (function(){
   var h=document.querySelector('.hero'),logo=h&&h.querySelector('.logo-hero');if(!logo)return;
-  // embrulha cada letra (mantém o span do o com a estrela)
   [].slice.call(logo.childNodes).forEach(function(n){if(n.nodeType===3){var f=document.createDocumentFragment();
     n.textContent.split('').forEach(function(c){var sp=document.createElement('span');sp.className='L';sp.textContent=c;f.appendChild(sp)});logo.replaceChild(f,n)}});
   var li=logo.querySelector('.li');li.classList.add('L');
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!logo.animate){h.classList.remove('intro');return;}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!logo.animate){h.classList.remove('intro');logo.classList.add('halo-on');return;}
   logo.classList.add('espera-st','espera-br');
   var EO='cubic-bezier(.16,1,.3,1)',ST='translate(-50%,-50%)';
   function A(el,kf,o){o.fill='backwards';if(!o.easing)o.easing=EO;return el.animate(kf,o)}
-  var L=[].slice.call(logo.querySelectorAll('.L')),st=li.querySelector('svg'),cor=getComputedStyle(logo).color;
+  var L=[].slice.call(logo.querySelectorAll('.L')),st=li.querySelector(':scope > svg'),cor=getComputedStyle(logo).color;
   st.style.color=cor;
   A(logo,[{opacity:1},{opacity:1}],{duration:1});
-
-  // feixe de luz horizontal que atravessa a logo da esquerda pra direita
   var feixe=document.createElement('i');feixe.className='fx';logo.appendChild(feixe);
-  var larg=logo.getBoundingClientRect().width;
-  feixe.animate([
-    {opacity:0,transform:'translate(-120%,-50%) scaleY(1)'},
-    {opacity:1,offset:.1},
-    {opacity:1,offset:.9},
-    {opacity:0,transform:'translate(120%,-50%) scaleY(1)'}
-  ],{duration:1600,delay:300,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'});
-
-  // letras acendem uma por uma na passagem do feixe (lume → o)
-  var atrasos={'l':420,'u':640,'m':860,'e':1080,'o':1300}; // o 'o' é o próprio span .li
+  feixe.animate([{opacity:0,transform:'translate(-120%,-50%)'},{opacity:1,offset:.1},{opacity:1,offset:.9},{opacity:0,transform:'translate(120%,-50%)'}],
+    {duration:1600,delay:300,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'});
+  var atrasos={'l':420,'u':640,'m':860,'e':1080,'o':1300};
   L.forEach(function(el){
-    var ch=(el===li)?'o':el.textContent.toLowerCase();
-    var d=atrasos[ch] || 420;
-    A(el,[
-      {color:'transparent',filter:'blur(6px) brightness(.4)',transform:'translateY(2px)'},
-      {color:cor,filter:'blur(0) brightness(1.6) drop-shadow(0 0 12px rgba(255,255,255,.9))',offset:.35},
-      {color:cor,filter:'blur(0) brightness(1) drop-shadow(0 0 0 rgba(0,0,0,0))',transform:'translateY(0)'}
-    ],{duration:700,delay:d});
+    var ch=(el===li)?'o':el.textContent.toLowerCase(),d=atrasos[ch]||420;
+    A(el,[{color:'transparent',filter:'blur(6px) brightness(.4)',transform:'translateY(2px)'},
+      {color:cor,filter:'blur(0) brightness(1.6) drop-shadow(0 0 12px rgba(200,208,255,.9))',offset:.35},
+      {color:cor,filter:'blur(0) brightness(1) drop-shadow(0 0 0 rgba(0,0,0,0))',transform:'translateY(0)'}],{duration:700,delay:d});
   });
-
-  // estrela acende logo depois do 'o' com um pop + pequeno giro inverso
-  A(st,[
-    {opacity:0,transform:ST+' scale(.2) rotate(40deg)'},
-    {opacity:1,transform:ST+' scale(1.5) rotate(-10deg)',offset:.55},
-    {opacity:1,transform:ST+' scale(1) rotate(0deg)'}
-  ],{duration:800,delay:1400});
-
-  // flash branco quando a estrela acende
-  logo.animate([
-    {filter:'drop-shadow(0 0 0 rgba(255,255,255,0))'},
-    {filter:'drop-shadow(0 0 40px rgba(255,255,255,.9)) drop-shadow(0 0 90px rgba(255,255,255,.45))',offset:.2},
-    {filter:'drop-shadow(0 0 6px rgba(255,255,255,.18)) drop-shadow(0 0 22px rgba(255,255,255,.08))'}
-  ],{duration:1600,delay:1400,easing:'ease-out'});
-
-  // 4 raios saindo da estrela
+  A(st,[{opacity:0,transform:ST+' scale(.2) rotate(40deg)'},{opacity:1,transform:ST+' scale(1.5) rotate(-10deg)',offset:.55},{opacity:1,transform:ST+' scale(1) rotate(0deg)'}],{duration:800,delay:1400});
+  logo.animate([{filter:'drop-shadow(0 0 0 rgba(255,255,255,0))'},
+    {filter:'drop-shadow(0 0 40px rgba(220,226,255,.9)) drop-shadow(0 0 90px rgba(169,180,255,.5))',offset:.2},
+    {filter:'drop-shadow(0 0 6px rgba(200,208,255,.2)) drop-shadow(0 0 22px rgba(169,180,255,.1))'}],{duration:1600,delay:1400,easing:'ease-out'});
   for(var k=0;k<4;k++){var r=document.createElement('i');r.className='ry';r.style.setProperty('--r',(k*90)+'deg');li.appendChild(r);
-    r.animate([{opacity:0,transform:'translate(-50%,-50%) rotate(var(--r)) scaleX(0)'},
-               {opacity:1,offset:.3},
-               {opacity:0,transform:'translate(-50%,-50%) rotate(var(--r)) scaleX(1.4)'}],
+    r.animate([{opacity:0,transform:'translate(-50%,-50%) rotate(var(--r)) scaleX(0)'},{opacity:1,offset:.3},{opacity:0,transform:'translate(-50%,-50%) rotate(var(--r)) scaleX(1.4)'}],
       {duration:900,delay:1600+k*40,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
     setTimeout((function(x){return function(){x.remove()}})(r),2700);
   }
-
-  // resto do topo
-  var t=2500;
+  var t=2300;
   function up(el,d,dist){if(el)A(el,[{opacity:0,transform:'translateY('+(dist||22)+'px)'},{opacity:1,transform:'none'}],{duration:800,delay:d})}
-  up(h.querySelector('h1'),t);up(h.querySelector('.lead'),t+160);
-  var cad=[].slice.call(h.querySelectorAll('.cadeia li'));
-  cad.forEach(function(x,k){A(x,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:500,delay:t+380+k*90})});
-  up(h.querySelector('.acoes'),t+380+cad.length*90+100,16);
+  up(h.querySelector('h1'),t);up(h.querySelector('.sub-h'),t+90);up(h.querySelector('.lead'),t+160);up(h.querySelector('.acoes'),t+380,16);
   h.classList.remove('intro');
   setTimeout(function(){logo.classList.remove('espera-st')},2200);
-  setTimeout(function(){logo.classList.remove('espera-br')},3000);
+  setTimeout(function(){logo.classList.remove('espera-br');
+    var g=logo.cloneNode(true);g.className='logo logo-hero logo-glow';g.removeAttribute('aria-label');g.setAttribute('aria-hidden','true');g.removeAttribute('style');
+    g.querySelectorAll('.orbita,.fx,.ry').forEach(function(n){n.remove()});g.querySelectorAll('[style]').forEach(function(n){if(!n.classList.contains('li'))n.removeAttribute('style')});
+    var pos=function(){g.style.top=logo.offsetTop+'px'};logo.parentNode.insertBefore(g,logo);pos();addEventListener('resize',pos);
+  },3000);
   setTimeout(function(){logo.classList.add('halo-on')},1400);
   setTimeout(function(){feixe.remove()},2200);
 })();
 </script>
 
-
-<section class="bloco" id="ideias" data-aba>
+<style>
+.passos{background:var(--fundo2)}
+.passos-b{padding-top:40px}
+.passo{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:56px;align-items:center;padding:72px 0;border-top:1px solid var(--linha)}
+.passo-n{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(160deg,#252A40,#12151F);border:1px solid var(--linha2);
+  box-shadow:0 4px 0 #0A0C14,0 0 24px -6px rgba(169,180,255,.5);font-size:1.05rem;font-weight:700;color:var(--branco);margin-bottom:22px;transform:perspective(200px) rotateX(10deg)}
+.passo h3{font-size:clamp(1.65rem,2.6vw,2.25rem);letter-spacing:-.03em;line-height:1.06}
+.passo p{margin-top:16px;color:var(--suave);font-size:1.05rem;max-width:44ch}
+.passo p b{color:var(--branco);font-weight:600}
+.passo .cta-linha{margin-top:30px}
+.passo.largo{grid-template-columns:1fr}
+.passo.largo .txt{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:56px;align-items:end}
+.passo.largo .txt p{margin-top:0}
+.passo.largo .txt p+p{margin-top:12px}
+.dado{margin-top:22px;display:inline-flex;align-items:baseline;gap:10px;padding:10px 14px;border-radius:10px;background:var(--painel);border:1px solid var(--linha2)}
+.dado b{font-size:1.6rem;font-weight:700;letter-spacing:-.03em;color:#fff;text-shadow:0 0 18px rgba(169,180,255,.7)}
+.dado span{font-size:.92rem;color:var(--mudo)}
+@media (max-width:1000px){.passo,.passo.largo .txt{grid-template-columns:1fr;gap:28px}}
+@media (max-width:720px){.passo{padding:52px 0}}
+</style>
+<section class="sec passos" id="como">
   <div class="wrap">
-    <div class="cab rv">
-      <h2>Descubra o que já virou sucesso.<br>Em qualquer assunto.</h2>
-      <p>Digite o tema e clique em Buscar. O Lumeo varre o YouTube inteiro e traz os vídeos que estouraram <b>muito acima</b> do normal do nicho.</p>
+    <div class="intro rv">
+      <h2>Do nicho ao vídeo publicado, em 5 passos.</h2>
+      <p>É assim que um vídeo passa pelo Lumeo. Os prints abaixo são do programa real.</p>
     </div>
-    <img class="tela rv" src="img/ideas-zoom.webp" width="1600" height="867" loading="lazy" alt="Busca de ideias com vídeos de vários nichos e o multiplicador de cada um">
-    <div class="mini-cta rv"><a class="btn btn-mini" href="#oferta" data-cta><span>Quero o Lumeo</span> <span class="seta" aria-hidden="true">→</span></a><span class="mini-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="mini-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b> <em class="bf-chip">-20% Black Friday</em></span></div>
-  </div>
-</section>
 
-<section class="bloco" id="moldes" data-aba>
-  <div class="wrap">
-    <div class="cab rv">
-      <h2>Cada canal tem seu jeito.<br>O Lumeo decora e nunca sai do personagem.</h2>
-      <p>Assunto, voz, ritmo, capa e produto de cada canal ficam salvos em uma <b>ficha</b>. Toda produção sai no padrão que você escolheu.</p>
-    </div>
-    <img class="tela rv" src="img/moldes-canais.webp" width="2000" height="492" loading="lazy" alt="Aba Moldes com sete canais, cada um com a própria ficha">
-    <div class="mini-cta rv"><a class="btn btn-mini" href="#oferta" data-cta><span>Quero o Lumeo</span> <span class="seta" aria-hidden="true">→</span></a><span class="mini-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="mini-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b> <em class="bf-chip">-20% Black Friday</em></span></div>
-  </div>
-</section>
-
-<section class="bloco bloco-estilos">
-  <div class="wrap">
-    <div class="cab rv">
-      <h2>O Lumeo copia <em>qualquer</em> edição que você mostrar.<br>Você joga uma referência, ele aprende.</h2>
-      <p>Mande um vídeo de exemplo e em alguns minutos ele monta no mesmo estilo. Os 12 abaixo já vêm instalados.</p>
-    </div>
-      <div class="fita">
-        <figure><video src="estilos/dinamico.mp4" poster="estilos/dinamico.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Dinâmico"></video><figcaption>Dinâmico</figcaption></figure>
-        <figure><video src="estilos/colagem.mp4" poster="estilos/colagem.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Colagem"></video><figcaption>Colagem</figcaption></figure>
-        <figure><video src="estilos/sticker.mp4" poster="estilos/sticker.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Sticker"></video><figcaption>Sticker</figcaption></figure>
-        <figure><video src="estilos/3d.mp4" poster="estilos/3d.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo 3D"></video><figcaption>3D</figcaption></figure>
-        <figure><video src="estilos/aurora-glass.mp4" poster="estilos/aurora-glass.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Aurora glass"></video><figcaption>Aurora glass</figcaption></figure>
-        <figure><video src="estilos/quadro-a-quadro.mp4" poster="estilos/quadro-a-quadro.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Quadro a quadro"></video><figcaption>Quadro a quadro</figcaption></figure>
-        <figure><video src="estilos/pixel-rpg.mp4" poster="estilos/pixel-rpg.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Pixel RPG"></video><figcaption>Pixel RPG</figcaption></figure>
-        <figure><video src="estilos/cartoon-1930.mp4" poster="estilos/cartoon-1930.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Cartoon 1930"></video><figcaption>Cartoon 1930</figcaption></figure>
-        <figure><video src="estilos/sitcom-scifi.mp4" poster="estilos/sitcom-scifi.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Sitcom sci-fi"></video><figcaption>Sitcom sci-fi</figcaption></figure>
-        <figure><video src="estilos/livro-popup.mp4" poster="estilos/livro-popup.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Livro pop-up"></video><figcaption>Livro pop-up</figcaption></figure>
-        <figure><video src="estilos/stop-motion.mp4" poster="estilos/stop-motion.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Stop motion"></video><figcaption>Stop motion</figcaption></figure>
-        <figure><video src="estilos/neon-vaporwave.mp4" poster="estilos/neon-vaporwave.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Neon vaporwave"></video><figcaption>Neon vaporwave</figcaption></figure>
+    <article class="passo largo">
+      <div class="txt rv">
+        <div><span class="passo-n" aria-hidden="true">1</span><h3>Garimpe o que já deu certo</h3></div>
+        <div>
+          <p>Você escreve o tema e clica em <b>Buscar</b>. O Lumeo analisa o YouTube e mostra os vídeos que performaram muito acima da média do canal que postou.</p>
+          <p>Você para de adivinhar o que vai funcionar. Passa a copiar o que já provou que funciona.</p>
+          <div class="dado"><b class="num">46,9x</b><span>acima da mediana do canal, no maior destaque desta busca</span></div>
+          <div class="cta-linha"><a class="btn btn-pri" href="#oferta" data-cta>Quero o Lumeo <span class="seta" aria-hidden="true">→</span></a><span><b>12x R$49,20</b> · acesso vitalício</span></div>
+        </div>
       </div>
-    <div class="mini-cta rv"><a class="btn btn-mini" href="#oferta" data-cta><span>Quero o Lumeo</span> <span class="seta" aria-hidden="true">→</span></a><span class="mini-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="mini-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b> <em class="bf-chip">-20% Black Friday</em></span></div>
+      <style>
+      .ideias{display:block;padding:18px 18px 22px;border-radius:18px;background:radial-gradient(90% 70% at 20% 0%,#1A1F33,transparent 60%),linear-gradient(170deg,#141828,#0B0E17);color:var(--branco);text-align:left}
+      .id-barra{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--linha)}
+      .id-chip{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:var(--chip);border:1px solid var(--linha2);font-size:.82rem;font-weight:600;color:var(--suave);white-space:nowrap;cursor:default}
+      .id-chip::after{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.7}
+      .id-busca{flex:1 1 300px;display:flex;align-items:center;gap:10px;padding:5px 5px 5px 14px;border-radius:10px;background:#0A0C14;border:1px solid var(--linha2);font-size:.86rem;color:var(--mudo)}
+      .id-busca span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .id-busca b{padding:8px 16px;border-radius:8px;background:linear-gradient(180deg,#fff,#D7DBF3);color:#07080C;font-size:.82rem;font-weight:700;box-shadow:0 3px 0 #464D7A}
+      .id-ordem{margin-left:auto}
+      .id-grade{margin-top:20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px}
+      .id-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;border-radius:12px;padding:6px;margin:-6px;transition:background .2s,transform .2s}
+      .id-card:hover{background:rgba(169,180,255,.06);transform:translateY(-3px)}
+      .id-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:24px}
+      .id-out{font:700 .78rem/1 ui-monospace,'SF Mono',Menlo,Consolas,monospace;padding:5px 8px;border-radius:6px;background:#0A0C14;border:1px solid var(--linha2);color:#fff}
+      .id-out.alto{border-color:rgba(169,180,255,.6);box-shadow:0 0 12px -3px rgba(169,180,255,.7)}
+      .id-met{font-size:.74rem;color:var(--mudo);white-space:nowrap}
+      .id-met b{color:var(--branco);font-weight:700}
+      .id-thumb{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--chip);box-shadow:0 14px 30px -18px rgba(0,0,0,.95)}
+      .id-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+      .id-card:hover .id-thumb img{transform:scale(1.04)}
+      .id-dur{position:absolute;right:6px;bottom:6px;padding:2px 6px;border-radius:5px;background:rgba(0,0,0,.82);font:700 .72rem/1.3 ui-monospace,'SF Mono',Menlo,Consolas,monospace;color:#fff}
+      .passo .ideias .id-tit{margin:0;max-width:none;color:var(--branco);font-size:.88rem;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+      .passo .ideias .id-can{max-width:none;font-size:.75rem;color:var(--mudo);margin:-4px 0 0}
+      .passo .ideias .id-nota{max-width:none;margin-top:16px;font-size:.78rem;color:var(--mudo)}
+      .js .p3d .ideias.tela{transform:translateY(40px) scale(.97)}
+      .js .p3d.on .ideias.tela{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+      @media (max-width:1000px){.id-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media (max-width:520px){.ideias{padding:12px 12px 16px}.id-grade{grid-template-columns:1fr}.id-ordem{margin-left:0}}
+      </style>
+      <div class="p3d">
+        <div class="tela ideias" role="region" aria-label="Busca de ideias do Lumeo com 8 vídeos do YouTube">
+          <div class="id-barra" aria-hidden="true">
+            <span class="id-chip">Ideias Salvas e Gravadas (7)</span>
+            <span class="id-chip">9 nichos 06/12 (8)</span>
+            <span class="id-busca"><span>Buscar ideias: ex. 15 vídeos virais sobre mitos gregos</span><b>Buscar</b></span>
+            <span class="id-chip id-ordem">Maior outlier</span>
+          </div>
+          <div class="id-grade">
+            <a class="id-card" href="https://youtu.be/1XfrNXeR2kQ" target="_blank" rel="noopener" data-pub="2026-11-01">
+              <div class="id-top"><span class="id-out alto num">36,5x</span><span class="id-met"><b>39,3 mil</b> inscritos · <b>2,1 mi</b> views</span></div>
+              <div class="id-thumb"><img src="img/yt/1XfrNXeR2kQ.webp" width="640" height="360" loading="lazy" alt=""><span class="id-dur num">33:13</span></div>
+              <p class="id-tit">Apocalipse Zumbi na Escola: Temporada 01 Completa | Trancado na Escola</p>
+              <p class="id-can">Só Sobrou Você<span class="id-quando"></span></p>
+            </a>
+            <a class="id-card" href="https://youtu.be/rI-zW0HiI4c" target="_blank" rel="noopener" data-pub="2026-12-06">
+              <div class="id-top"><span class="id-out num">0,5x</span><span class="id-met"><b>14,6 mil</b> inscritos · <b>14 mil</b> views</span></div>
+              <div class="id-thumb"><img src="img/yt/rI-zW0HiI4c.webp" width="640" height="360" loading="lazy" alt=""><span class="id-dur num">35:51</span></div>
+              <p class="id-tit">E Se o SOL Nunca Mais Se Pusesse? Sobrevivi 365 Dias</p>
+              <p class="id-can">Último Sobrevivente<span class="id-quando"></span></p>
+            </a>
+            <a class="id-card" href="https://youtu.be/7TPtOaKPOXQ" target="_blank" rel="noopener" data-pub="2026-12-05">
+              <div class="id-top"><span class="id-out alto num">38x</span><span class="id-met"><b>2,57 mil</b> inscritos · <b>741 mil</b> views</span></div>
+              <div class="id-thumb"><img src="img/yt/7TPtOaKPOXQ.webp" width="640" height="360" loading="lazy" alt=""><span class="id-dur num">29:34</span></div>
+              <p class="id-tit">E se NUNCA parasse de CHOVER por 10 ANOS?</p>
+              <p class="id-can">O Fio da Meada!?<span class="id-quando"></span></p>
+            </a>
+            <a class="id-card" href="https://youtu.be/VAh1u6MOK2w" target="_blank" rel="noopener" data-pub="2026-11-16">
+              <div class="id-top"><span class="id-out num">0,2x</span><span class="id-met"><b>3,27 mil</b> inscritos · <b>4,3 mil</b> views</span></div>
+              <div class="id-thumb"><img src="img/yt/VAh1u6MOK2w.webp" width="640" height="360" loading="lazy" alt=""><span class="id-dur num">28:00</span></div>
+              <p class="id-tit">NINRODE: Rei da Torre de BABEL</p>
+              <p class="id-can">Valuniel<span class="id-quando"></span></p>
+            </a>
+            <a class="id-card" href="https://youtu.be/5B-8VbuSUSI" target="_blank" rel="noopener" data-pub="2026-11-14">
+              <div class="id-top"><span class="id-out num">1,4x</span><span class="id-met"><b>41 mil</b> inscritos · <b>28,4 mil</b> views</span></div>
+              <div class="id-thumb"><img src="img/yt/5B-8VbuSUSI.webp" width="640" height="360" loading="lazy" alt=""><span class="id-dur num">25:56</span></div>
+              <p class="id-tit">O Maravilhoso Japão dos Anos 80</p>
+              <p class="id-can">Zodiaco<span class="id-quando"></span></p>
+            </a>
+            <a class="id-card" href="https://youtu.be/FXJO5fIHidQ" target="_blank" rel="noopener" data-pub="2026-11-13">
+              <div class="id-top"><span class="id-out alto num">46,9x</span><span class="id-met"><b>31,1 mil</b> inscritos · <b>2 mi</b> views</span></div>
+              <div class="id-thumb"><img src="img/yt/FXJO5fIHidQ.webp" width="640" height="360" loading="lazy" alt=""><span class="id-dur num">14:32</span></div>
+              <p class="id-tit">What If You Had Infinite IQ on a Deserted ISLAND?</p>
+              <p class="id-can">DOOMPERK<span class="id-quando"></span></p>
+            </a>
+            <a class="id-card" href="https://youtu.be/ol7h-lKbq14" target="_blank" rel="noopener" data-pub="2026-11-18">
+              <div class="id-top"><span class="id-out alto num">27,6x</span><span class="id-met"><b>39 mil</b> inscritos · <b>1,1 mi</b> views</span></div>
+              <div class="id-thumb"><img src="img/yt/ol7h-lKbq14.webp" width="640" height="360" loading="lazy" alt=""><span class="id-dur num">14:05</span></div>
+              <p class="id-tit">What If You Could See Everyone's Dating Standards?</p>
+              <p class="id-can">ConChaser<span class="id-quando"></span></p>
+            </a>
+            <a class="id-card" href="https://youtu.be/C2Ec4q3KZRw" target="_blank" rel="noopener" data-pub="2026-11-16">
+              <div class="id-top"><span class="id-out alto num">17,5x</span><span class="id-met"><b>9,31 mil</b> inscritos · <b>754 mil</b> views</span></div>
+              <div class="id-thumb"><img src="img/yt/C2Ec4q3KZRw.webp" width="640" height="360" loading="lazy" alt=""><span class="id-dur num">27:28</span></div>
+              <p class="id-tit">The Real Reason Castro Never Tried to Retake Guantanamo Bay from America</p>
+              <p class="id-can">Okeanos History<span class="id-quando"></span></p>
+            </a>
+          </div>
+          <p class="id-nota">Números do YouTube em 07/12/2026. Outlier = views do vídeo divididas pela mediana dos últimos vídeos do canal.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="passo largo">
+      <div class="txt rv">
+        <div><span class="passo-n" aria-hidden="true">2</span><h3>Salve o molde de cada canal</h3></div>
+        <div>
+          <p>Assunto, tom de voz, ritmo, estilo de edição, tipo de thumbnail e até o produto que você quer vender ficam salvos por canal.</p>
+          <p>Todo vídeo novo sai no mesmo padrão. Sem você precisar repetir instrução nenhuma vez.</p>
+          <div class="cta-linha"><a class="btn btn-pri" href="#oferta" data-cta>Quero o Lumeo <span class="seta" aria-hidden="true">→</span></a><span><b>12x R$49,20</b> · acesso vitalício</span></div>
+        </div>
+      </div>
+      <div class="p3d"><img class="tela" src="img/moldes-canais.webp" width="2000" height="492" loading="lazy" alt="Fichas de sete canais, cada uma com o próprio padrão salvo"></div>
+    </article>
   </div>
 </section>
 
-<section class="bloco" id="upload" data-aba>
+<style>
+.estilos{position:relative;padding:110px 0;overflow:hidden;background:radial-gradient(50% 60% at 50% 60%,rgba(169,180,255,.09),transparent 70%),var(--noite);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.estilos .intro p{color:var(--suave)}
+.rolo-cab{display:flex;justify-content:flex-end;gap:10px;margin:-20px 0 10px}
+.seta-b{width:46px;height:46px;border-radius:12px;border:1px solid var(--linha2);background:linear-gradient(160deg,#1C2033,#0F121B);color:var(--branco);cursor:pointer;display:grid;place-items:center;box-shadow:0 3px 0 #05060A;transition:transform .15s}
+.seta-b:hover{transform:translateY(-2px)}
+.seta-b:active{transform:translateY(2px);box-shadow:none}
+.seta-b svg{width:20px;height:20px}
+.rolo{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 72px)/5);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;padding:34px 24px 26px;margin:0 -24px;scrollbar-width:none;perspective:1100px}
+.rolo::-webkit-scrollbar{display:none}
+.rolo figure{margin:0;scroll-snap-align:center;transform:rotateY(var(--ry,0deg)) scale(var(--sc,1));transition:transform .35s ease-out}
+.est{position:relative;display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:14px;-webkit-tap-highlight-color:transparent}
+.rolo video,.rolo .est img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:var(--chip);border:1px solid var(--linha2);box-shadow:0 30px 50px -28px rgba(0,0,0,.95),0 0 40px -20px rgba(169,180,255,.45);transition:border-color .25s,box-shadow .25s}
+.est:hover video,.est:focus-visible video{border-color:rgba(169,180,255,.7);box-shadow:0 30px 50px -28px rgba(0,0,0,.95),0 0 50px -14px rgba(169,180,255,.75)}
+.est-tag{position:absolute;left:10px;top:10px;padding:4px 8px;border-radius:6px;background:rgba(7,8,12,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:.7rem;font-weight:600;color:var(--suave);pointer-events:none}
+.rolo figcaption{margin-top:12px;font-weight:500;font-size:.95rem;color:var(--suave);text-align:center;transition:color .25s}
+.rolo .centro figcaption{color:var(--branco)}
+@media (max-width:1000px){.rolo{grid-auto-columns:calc((100% - 36px)/3)}}
+@media (max-width:600px){.rolo{grid-auto-columns:calc((100% - 18px)/1.7)}}
+/* janela do vídeo */
+.vj{position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,4,8,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.vj.on{display:flex;animation:ck-fundo .2s ease-out}
+.vj-box{position:relative;display:grid;grid-template-columns:auto minmax(0,300px);gap:28px;align-items:center;max-width:860px;width:100%;animation:ck-entra .35s cubic-bezier(.2,.7,.2,1)}
+.vj video{height:min(78vh,720px);width:auto;max-width:100%;aspect-ratio:9/16;border-radius:16px;background:#000;border:1px solid #3A4066;box-shadow:0 40px 90px -30px rgba(0,0,0,.95),0 0 80px -30px rgba(169,180,255,.6)}
+.vj-info h3{font-size:1.9rem;letter-spacing:-.03em}
+.vj-info p{margin-top:12px;color:var(--suave);font-size:1rem}
+.vj-info .btn{margin-top:22px}
+.vj-tt[hidden]{display:none}
+.vj video.deitado{height:auto;width:min(560px,58vw);max-height:78vh;aspect-ratio:16/9;object-fit:contain}
+.vj-box:has(video.deitado){max-width:980px}
+.vj-nav{margin-top:26px;display:flex;gap:10px}
+.vj-x{position:absolute;top:-58px;right:0;width:44px;height:44px;border-radius:12px;border:1px solid var(--linha2);background:var(--painel);color:var(--branco);font-size:24px;line-height:1;cursor:pointer}
+.vj-x:hover{background:var(--chip)}
+@media (max-width:720px){.vj video.deitado{width:100%}.vj{padding:14px;align-items:flex-start;overflow-y:auto}.vj-box{grid-template-columns:1fr;gap:16px;justify-items:center;margin-top:44px}.vj video{height:auto;width:min(100%,360px)}.vj-info{text-align:center}.vj-nav{justify-content:center}.vj-x{position:fixed;top:12px;right:12px}}
+.estilos-pe{margin-top:14px;color:var(--suave);font-size:1rem}
+.estilos-pe b{color:var(--branco);font-weight:600}
+@media (max-width:720px){.estilos{padding:80px 0}}
+</style>
+<section class="estilos" id="estilos">
   <div class="wrap">
-    <div class="cab rv">
-      <h2>Aperte Produzir e vá fazer outra coisa.<br>O Lumeo monta o vídeo do zero.</h2>
-      <p>Roteiro, voz, cortes e capa, tudo no padrão que <b>VOCÊ</b> salvou. Você só volta pra olhar o resultado.</p>
+    <div class="intro rv">
+      <h2>Mostre uma edição. O Lumeo aprende.</h2>
+      <p>Mande um vídeo de referência e o programa passa a editar daquele jeito. Estes 11 estilos já vêm instalados. Toque em um card pra ver em tela grande, com som.</p>
     </div>
-    <img class="tela rv" src="img/producao.webp" width="2000" height="1250" loading="lazy" alt="Aba Produção com vídeos sendo montados e o menu do molde aberto">
-    <div class="mini-cta rv"><a class="btn btn-mini" href="#oferta" data-cta><span>Quero o Lumeo</span> <span class="seta" aria-hidden="true">→</span></a><span class="mini-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="mini-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b> <em class="bf-chip">-20% Black Friday</em></span></div>
+    <div class="rolo-cab">
+      <button class="seta-b" type="button" data-rolo="-1" aria-label="Estilos anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="seta-b" type="button" data-rolo="1" aria-label="Próximos estilos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="rolo" id="rolo" tabindex="0" aria-label="Prévias dos estilos de edição">
+      <figure data-i="0"><button class="est" type="button" data-nome="Dinâmico" data-full="estilos/ref-dinamico.mp4" aria-label="Assistir ao exemplo do estilo Dinâmico"><video src="estilos/prev/ref-dinamico.mp4" poster="estilos/ref-dinamico.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption>Dinâmico</figcaption></figure>
+      <figure data-i="1"><button class="est" type="button" data-nome="Colagem" data-full="estilos/ref-colagem.mp4" aria-label="Assistir ao exemplo do estilo Colagem"><video src="estilos/prev/ref-colagem.mp4" poster="estilos/ref-colagem.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption>Colagem</figcaption></figure>
+      <figure data-i="2"><button class="est" type="button" data-nome="3D" data-full="estilos/ref-3d.mp4" aria-label="Assistir ao exemplo do estilo 3D"><video src="estilos/prev/ref-3d.mp4" poster="estilos/ref-3d.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption>3D</figcaption></figure>
+      <figure data-i="3"><button class="est" type="button" data-nome="Quadro a quadro" data-full="estilos/ref-quadro-a-quadro.mp4" aria-label="Assistir ao exemplo do estilo Quadro a quadro"><video src="estilos/prev/ref-quadro-a-quadro.mp4" poster="estilos/ref-quadro-a-quadro.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption>Quadro a quadro</figcaption></figure>
+      <figure data-i="4"><button class="est" type="button" data-nome="Pixel RPG" data-tt="https://vt.tiktok.com/ZSsTfpJGE/" data-ref="1" data-full="estilos/ref-pixel-rpg.mp4" aria-label="Assistir ao exemplo do estilo Pixel RPG"><video src="estilos/prev/ref-pixel-rpg.mp4" poster="estilos/ref-pixel-rpg.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption>Pixel RPG</figcaption></figure>
+      <figure data-i="5"><button class="est" type="button" data-nome="Stop motion" data-full="estilos/ref-stop-motion.mp4" aria-label="Assistir ao exemplo do estilo Stop motion"><video src="estilos/prev/ref-stop-motion.mp4" poster="estilos/ref-stop-motion.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption>Stop motion</figcaption></figure>
+      <figure data-i="6"><button class="est" type="button" data-nome="Cartoon 1930" data-full="estilos/ref-cartoon-1930.mp4" aria-label="Assistir ao exemplo do estilo Cartoon 1930"><video src="estilos/prev/ref-cartoon-1930.mp4" poster="estilos/ref-cartoon-1930.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption>Cartoon 1930</figcaption></figure>
+      <figure data-i="7"><button class="est" type="button" data-nome="Aurora glass" data-full="estilos/ref-aurora-glass.mp4" aria-label="Assistir ao exemplo do estilo Aurora glass"><video src="estilos/prev/ref-aurora-glass.mp4" poster="estilos/ref-aurora-glass.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption>Aurora glass</figcaption></figure>
+      <figure data-i="8"><button class="est" type="button" data-nome="Sitcom sci-fi" data-full="estilos/ref-sitcom-scifi.mp4" aria-label="Assistir ao exemplo do estilo Sitcom sci-fi"><video src="estilos/prev/ref-sitcom-scifi.mp4" poster="estilos/ref-sitcom-scifi.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption>Sitcom sci-fi</figcaption></figure>
+      <figure data-i="9"><button class="est" type="button" data-nome="Livro pop-up" data-full="estilos/ref-livro-popup.mp4" aria-label="Assistir ao exemplo do estilo Livro pop-up"><video src="estilos/prev/ref-livro-popup.mp4" poster="estilos/ref-livro-popup.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption>Livro pop-up</figcaption></figure>
+      <figure data-i="10"><button class="est" type="button" data-nome="Sticker" data-full="estilos/ref-sticker.mp4" aria-label="Assistir ao exemplo do estilo Sticker"><video src="estilos/prev/ref-sticker.mp4" poster="estilos/ref-sticker.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption>Sticker</figcaption></figure>
+    </div>
+    <p class="estilos-pe">Quer outro? <b>Mande a referência</b> e ele vira o 12º estilo da sua biblioteca.</p>
+    <div class="cta-linha"><a class="btn btn-pri" href="#oferta" data-cta>Quero o Lumeo <span class="seta" aria-hidden="true">→</span></a><span><b>12x R$49,20</b> · acesso vitalício · 7 dias de garantia</span></div>
   </div>
 </section>
+<div class="vj" id="vj" role="dialog" aria-modal="true" aria-labelledby="vj-nome" hidden>
+  <div class="vj-box">
+    <video id="vj-video" controls playsinline preload="auto"></video>
+    <div class="vj-info">
+      <h3 id="vj-nome">Estilo</h3>
+      <p id="vj-txt">Exemplo de vídeo editado neste estilo pelo Lumeo.</p>
+      <a class="btn btn-sec vj-tt" id="vj-tt" href="#" target="_blank" rel="noopener" hidden>Ver o vídeo de referência no TikTok <span class="seta" aria-hidden="true">→</span></a>
+      <div class="vj-nav">
+        <button class="seta-b" type="button" id="vj-ant" aria-label="Estilo anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="seta-b" type="button" id="vj-prox" aria-label="Próximo estilo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <button class="vj-x" type="button" id="vj-x" aria-label="Fechar">×</button>
+  </div>
+</div>
 
-<section class="bloco" id="fila" data-aba>
+<section class="sec passos passos-b" id="producao">
   <div class="wrap">
-    <div class="cab rv">
-      <h2>Quando termina, já está pronto pra subir.<br>Título, capa, descrição e tags já escolhidos.</h2>
-      <p>Seu único trabalho → apertar <b>Upload</b>.</p>
-    </div>
-    <img class="tela rv" src="img/upload.webp" width="2000" height="1479" loading="lazy" alt="Fila de Upload com vídeos de vários canais, cada um com capa, título e data programada">
-    <div class="mini-cta rv"><a class="btn btn-mini" href="#oferta" data-cta><span>Quero o Lumeo</span> <span class="seta" aria-hidden="true">→</span></a><span class="mini-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="mini-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b> <em class="bf-chip">-20% Black Friday</em></span></div>
+
+    <article class="passo largo">
+      <div class="txt rv">
+        <div><span class="passo-n" aria-hidden="true">3</span><h3>Clique em “Produzir” e vá viver sua vida</h3></div>
+        <div>
+          <p>Roteiro + narração + edição + thumbnail saem prontos no estilo que você definiu.</p>
+          <p>Dá pra mandar vários vídeos de uma vez (horizontais ou Shorts) e deixar rodando enquanto você dorme ou trabalha em outra coisa.</p>
+          <div class="cta-linha"><a class="btn btn-pri" href="#oferta" data-cta>Quero o Lumeo <span class="seta" aria-hidden="true">→</span></a><span><b>12x R$49,20</b> · acesso vitalício</span></div>
+        </div>
+      </div>
+      <style>
+      .prd{display:block;padding:0 0 18px;border-radius:18px;overflow:hidden;background:#0B0B0D;color:#F2F2F2;text-align:left}
+      .js .p3d .prd.tela{transform:translateY(40px) scale(.97)}
+      .js .p3d.on .prd.tela{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+      .prd-lista{padding:0 22px}
+      .prd-cab,.prd-row{display:grid;grid-template-columns:212px minmax(0,1fr) 150px 190px 44px;gap:18px;align-items:center}
+      .prd-cab{padding:4px 0 10px;font-size:.72rem;color:#7C7C84;border-bottom:1px solid #222}
+      .prd-row{padding:14px 0;border-bottom:1px solid #1C1C1F}
+      .prd-row:last-child{border-bottom:0}
+      .passo .prd p{margin:0;max-width:none;font-size:inherit;color:inherit}
+      .passo .prd .prd-tit{font-size:.92rem;font-weight:700;line-height:1.3;color:#fff}
+      .passo .prd .prd-sub{margin-top:5px;font-size:.76rem;color:#8C8C94}
+      .prd-fmt{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;border:1px solid #333;font-size:.66rem;color:#C9C9CF;vertical-align:1px}
+      .prd-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;border:1px solid #2C2C30;background:#141416;font-size:.74rem;color:#D8D8DD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .prd-chip i{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
+      .prd-st{font-size:.74rem;color:#9A9AA2}
+      .prd-st b{display:block;color:#fff;font-weight:600;margin-bottom:6px}
+      .prd-barra{position:relative;height:5px;border-radius:9px;background:#222;overflow:hidden}
+      .prd-barra i{position:absolute;inset:0 auto 0 0;width:var(--p);border-radius:9px;background:linear-gradient(90deg,#8D97E0,#E9ECFF)}
+      .prd-barra i::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);transform:translateX(-100%);animation:prdBrilho 1.8s ease-in-out infinite}
+      @keyframes prdBrilho{to{transform:translateX(100%)}}
+      .prd-ok{display:inline-flex;align-items:center;gap:6px;color:#C9F7D8;font-weight:600}
+      .prd-ok::before{content:'✓';display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#1F3B2A;font-size:.62rem}
+      .prd-bt{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;justify-self:end}
+      .prd-bt.stop{background:#1E1E22;border:1px solid #333}
+      .prd-bt svg{width:14px;height:14px}
+      /* capas: cada uma num estilo */
+      .cp{position:relative;width:212px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;box-shadow:0 8px 20px -10px rgba(0,0,0,.9);isolation:isolate}
+      .cp-v{width:92px;aspect-ratio:9/16;margin-left:60px}
+      .cp-dur{position:absolute;right:5px;bottom:5px;z-index:5;padding:1px 5px;border-radius:4px;background:rgba(0,0,0,.85);font:700 .62rem/1.35 ui-monospace,Menlo,Consolas,monospace;color:#fff}
+      .cp-short{position:absolute;left:4px;top:4px;z-index:5;padding:1px 5px;border-radius:4px;background:#FF2D55;font:700 .55rem/1.4 var(--f);color:#fff;letter-spacing:.02em}
+      .cp svg{position:absolute;pointer-events:none}
+      /* 1 carros: pôster retrô de pôr do sol */
+      .c-car{background:linear-gradient(180deg,#FF9A3C 0%,#E2366A 52%,#14101A 53%,#0B0A10 100%)}
+      .c-car::before{content:'';position:absolute;left:58%;top:16%;width:58px;height:58px;border-radius:50%;background:linear-gradient(#FFE27A,#FF7A3C);box-shadow:0 0 30px #FF9A3C}
+      .c-car::after{content:'';position:absolute;left:0;right:0;bottom:0;height:47%;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,154,60,.25) 22px 24px);transform:perspective(60px) rotateX(40deg);transform-origin:bottom}
+      .c-car .a{position:absolute;left:9px;top:8px;z-index:3;font:700 .56rem/1 var(--f);letter-spacing:.14em;color:#fff}
+      .c-car .b{position:absolute;left:8px;top:19px;z-index:3;font:400 2.15rem/.9 Anton,Impact,sans-serif;color:#FFE45C;text-shadow:3px 3px 0 #14101A}
+      /* 2 mente: neon clínico */
+      .c-mente{background:radial-gradient(circle at 72% 50%,#0E3B2A,#03120C 65%)}
+      .c-mente .a{position:absolute;left:10px;top:12px;z-index:3;font:400 1.6rem/.92 Anton,Impact,sans-serif;color:#fff;max-width:60%}
+      .c-mente .a em{font-style:normal;color:#3CFF96;text-shadow:0 0 12px rgba(60,255,150,.7)}
+      .c-mente .tag{position:absolute;left:10px;bottom:9px;z-index:3;padding:2px 6px;border-radius:3px;background:#3CFF96;color:#03120C;font:700 .55rem/1.3 var(--f);letter-spacing:.06em}
+      /* 3 vó: madeira e caderno de receita */
+      .c-vo{background:repeating-linear-gradient(100deg,#6B3A1E 0 14px,#5E321A 14px 30px,#74421F 30px 38px)}
+      .c-vo .a{position:absolute;right:8px;top:24px;z-index:3;width:56%;font:700 1.25rem/.95 Caveat,cursive;color:#FFF3D6;text-align:center;transform:rotate(-4deg);text-shadow:2px 2px 0 rgba(0,0,0,.4)}
+      .c-vo .tag{position:absolute;right:12px;top:8px;z-index:3;padding:2px 7px;border:1.5px solid #FF5B3A;border-radius:3px;color:#FF5B3A;background:#FFF3D6;font:700 .52rem/1.3 var(--f);letter-spacing:.08em;transform:rotate(-4deg)}
+      /* 4 espaço: buraco negro minimalista */
+      .c-esp{background:radial-gradient(circle at 70% 52%,#000 0 15%,#FFD27A 16%,#FF6A3D 19%,#5B1E6B 28%,#140A24 42%,#05030A 70%)}
+      .c-esp::before{content:'';position:absolute;left:46%;top:44%;width:52%;height:16%;border-radius:50%;border:2px solid rgba(255,210,122,.75);transform:rotate(-8deg);filter:blur(.5px)}
+      .c-esp .a{position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:3;font:600 .5rem/1 var(--f);letter-spacing:.32em;color:#B9B3D6}
+      .c-esp .a b{display:block;margin-top:5px;font:700 1.18rem/1 var(--f);letter-spacing:-.01em;color:#fff}
+      /* 5 guerra: jornal antigo com carimbo */
+      .c-gue{background:#D8C6A0;background-image:repeating-linear-gradient(0deg,transparent 0 5px,rgba(90,60,20,.12) 5px 6px)}
+      .c-gue .a{position:absolute;left:10px;top:10px;z-index:3;width:58%;font:900 .95rem/1.02 'Playfair Display',Georgia,serif;color:#1A140C;text-transform:uppercase}
+      .c-gue .l{position:absolute;left:10px;bottom:12px;width:58%;height:22px;z-index:2;background:repeating-linear-gradient(0deg,#6E5B3E 0 2px,transparent 2px 6px);opacity:.6}
+      .c-gue .stamp{position:absolute;right:12px;top:52%;z-index:3;padding:3px 7px;border:2.5px solid #B3261E;border-radius:4px;color:#B3261E;font:900 .7rem/1 var(--f);letter-spacing:.08em;transform:rotate(-14deg);opacity:.9}
+      /* 6 mito (Short): labirinto vermelho e ouro */
+      .c-mito{background:repeating-linear-gradient(0deg,transparent 0 9px,rgba(242,192,90,.35) 9px 10px),repeating-linear-gradient(90deg,transparent 0 13px,rgba(242,192,90,.25) 13px 14px),linear-gradient(#7A0D0D,#1A0303)}
+      .c-mito .a{position:absolute;left:0;right:0;bottom:24px;z-index:3;text-align:center;font:400 1.05rem/.95 Anton,Impact,sans-serif;color:#F2C05A;text-shadow:0 2px 0 #1A0303}
+      /* 7 sono (Short): número gigante */
+      .c-sono{background:radial-gradient(circle at 70% 20%,#C9B8FF 0 7%,transparent 8%),linear-gradient(#3A137A,#12052B)}
+      .c-sono .n{position:absolute;left:7px;top:22px;z-index:3;font:400 3.4rem/.8 Anton,Impact,sans-serif;color:#FFE04D}
+      .c-sono .a{position:absolute;left:7px;right:6px;bottom:24px;z-index:3;font:700 .64rem/1.15 var(--f);color:#fff}
+      @media (max-width:900px){
+        .prd-cab{display:none}
+        .prd-row{grid-template-columns:auto minmax(0,1fr) 40px;grid-template-areas:"cp tx bt" "cp st st";row-gap:10px}
+        .prd-row>.cp{grid-area:cp}.prd-row>.prd-tx{grid-area:tx}.prd-row>.prd-st{grid-area:st}.prd-row>.prd-bt{grid-area:bt}.prd-row>.prd-chip{display:none}
+      }
+      @media (max-width:600px){
+        .prd-lista{padding:0 12px}
+        .prd-row{grid-template-columns:150px minmax(0,1fr);grid-template-areas:"cp tx" "st bt";gap:10px}
+        .cp{width:150px;font-size:.72em}.cp-v{width:70px;margin-left:40px}
+        .c-car .b{font-size:1.55rem}.c-car svg{width:86px!important}.c-mente .a{font-size:1.15rem}.c-vo .a{font-size:.95rem;top:20px}.c-esp .a b{font-size:.9rem}.c-gue .a{font-size:.7rem}.c-gue .stamp{font-size:.55rem}.c-sono .n{font-size:2.6rem}.c-mito .a{font-size:.8rem}.c-sono .a{font-size:.5rem}
+      }
+      </style>
+      <div class="p3d">
+        <div class="tela prd" role="region" aria-label="Tela de produção do Lumeo com 7 vídeos sendo montados">
+          <div class="upm-top" aria-hidden="true">
+            <span class="logo">lume<span class="li">o<svg viewBox="0 0 100 100"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></span></span>
+            <div class="upm-abas"><span>Ideias</span><span>Moldes</span><span class="on">Upload</span><span>Painel</span></div>
+            <span class="upm-tema"><i></i>Mudar tema</span>
+          </div>
+          <div class="upm-sub" aria-hidden="true">
+            <span class="on">Produção<small>7</small></span><span>Fila de Upload 14</span><span>Agendados 6</span><span class="ac">+ Adicionar vídeo</span><span class="ac">▶ Produzir tudo</span>
+            <span class="upm-cota"><span class="upm-pts">●●<em>●●●●</em></span><b>2/6</b> · hoje · zera às 04h</span>
+          </div>
+          <div class="prd-lista">
+            <div class="prd-cab" aria-hidden="true"><span>Capa</span><span>Vídeo</span><span>Canal</span><span>Status</span><span></span></div>
+
+            <div class="prd-row">
+              <div class="cp c-car" aria-hidden="true"><span class="a">OS 10 CARROS QUE</span><span class="b">SUMIRAM</span>
+                <svg viewBox="0 0 120 40" style="left:14px;bottom:30%;width:120px;z-index:3"><path fill="#0B0A10" d="M4 30c0-5 3-8 10-9l14-8c4-2 8-3 14-3h22c6 0 10 2 15 6l8 6c10 1 22 2 26 5 3 2 3 5 3 8H4z"/><circle cx="26" cy="32" r="7" fill="#0B0A10" stroke="#FF9A3C" stroke-width="1.5"/><circle cx="92" cy="32" r="7" fill="#0B0A10" stroke="#FF9A3C" stroke-width="1.5"/><path fill="#FFE27A" opacity=".85" d="M112 26h6v3h-6z"/></svg>
+                <span class="cp-dur">18:42</span></div>
+              <div class="prd-tx"><p class="prd-tit">Os 10 carros brasileiros que sumiram do mapa (e o motivo)</p><p class="prd-sub">Roteiro de 2.380 palavras · narração grave<span class="prd-fmt">16:9</span></p></div>
+              <span class="prd-chip" aria-hidden="true"><i style="--c:#FF9A3C"></i>Carros Antigos</span>
+              <div class="prd-st"><b>Editando · 64%</b><div class="prd-barra"><i style="--p:64%"></i></div></div>
+              <span class="prd-bt stop" aria-hidden="true"><svg viewBox="0 0 14 14"><rect x="2" y="2" width="10" height="10" rx="2" fill="#fff"/></svg></span>
+            </div>
+
+            <div class="prd-row">
+              <div class="cp c-mente" aria-hidden="true"><span class="a">11 DIAS <em>SEM DORMIR</em></span>
+                <svg viewBox="0 0 100 60" style="right:6px;top:50%;width:46%;transform:translateY(-50%);z-index:2"><path d="M4 30C22 6 78 6 96 30C78 54 22 54 4 30Z" fill="#E8FFF2" stroke="#3CFF96" stroke-width="2"/><path d="M14 26l12 3M86 24l-11 4M20 38l10-4M80 38l-9-3" stroke="#E0303C" stroke-width="1.2"/><circle cx="50" cy="30" r="15" fill="#2BB673"/><circle cx="50" cy="30" r="9" fill="#03120C"/><circle cx="54" cy="25" r="3" fill="#fff"/></svg>
+                <span class="tag">EXPERIMENTO REAL</span><span class="cp-dur">12:05</span></div>
+              <div class="prd-tx"><p class="prd-tit">O que acontece com o cérebro depois de 11 dias sem dormir</p><p class="prd-sub">Roteiro de 1.540 palavras · voz calma<span class="prd-fmt">16:9</span></p></div>
+              <span class="prd-chip" aria-hidden="true"><i style="--c:#3CFF96"></i>Fatos da Mente</span>
+              <div class="prd-st"><b>Narrando · 31%</b><div class="prd-barra"><i style="--p:31%"></i></div></div>
+              <span class="prd-bt stop" aria-hidden="true"><svg viewBox="0 0 14 14"><rect x="2" y="2" width="10" height="10" rx="2" fill="#fff"/></svg></span>
+            </div>
+
+            <div class="prd-row">
+              <div class="cp c-vo" aria-hidden="true">
+                <svg viewBox="0 0 60 60" style="left:10px;bottom:8px;width:44%;z-index:2"><path d="M22 14c-3-5 3-7 0-12M30 14c-3-5 3-7 0-12M38 14c-3-5 3-7 0-12" stroke="#FFF3D6" stroke-width="2" fill="none" opacity=".7"/><ellipse cx="30" cy="22" rx="24" ry="5" fill="#2A2A2A"/><path d="M8 22h44l-3 26c-1 5-5 8-10 8H21c-5 0-9-3-10-8z" fill="#1C1C1C"/><path d="M4 24h6M50 24h6" stroke="#1C1C1C" stroke-width="4" stroke-linecap="round"/><ellipse cx="30" cy="22" rx="20" ry="3.5" fill="#3B1D10"/></svg>
+                <span class="a">O segredo da feijoada da vó</span><span class="tag">RECEITA PERDIDA</span><span class="cp-dur">9:48</span></div>
+              <div class="prd-tx"><p class="prd-tit">A feijoada que a sua avó fazia e quase ninguém sabe mais fazer</p><p class="prd-sub">Roteiro de 1.210 palavras · voz acolhedora<span class="prd-fmt">16:9</span></p></div>
+              <span class="prd-chip" aria-hidden="true"><i style="--c:#FF5B3A"></i>Receitas da Vó</span>
+              <div class="prd-st"><b>Na fila · posição 1</b>começa às 02:10</div>
+              <span class="prd-bt" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M4 2l8 5-8 5z" fill="#0B0B0D"/></svg></span>
+            </div>
+
+            <div class="prd-row">
+              <div class="cp c-esp" aria-hidden="true"><span class="a">O QUE TEM<b>LÁ DENTRO?</b></span><span class="cp-dur">21:16</span></div>
+              <div class="prd-tx"><p class="prd-tit">O que existe dentro do buraco negro mais próximo da Terra</p><p class="prd-sub">Roteiro de 2.910 palavras · voz documental<span class="prd-fmt">16:9</span></p></div>
+              <span class="prd-chip" aria-hidden="true"><i style="--c:#A98BFF"></i>Mistérios do Espaço</span>
+              <div class="prd-st"><span class="prd-ok">Pronto pra postar</span></div>
+              <span class="prd-bt" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M4 2l8 5-8 5z" fill="#0B0B0D"/></svg></span>
+            </div>
+
+            <div class="prd-row">
+              <div class="cp c-gue" aria-hidden="true"><span class="a">A guerra que apagaram</span><span class="l"></span><span class="stamp">CENSURADO</span><span class="cp-dur">24:30</span></div>
+              <div class="prd-tx"><p class="prd-tit">A guerra brasileira que ficou de fora dos livros de história</p><p class="prd-sub">Roteiro de 3.120 palavras · voz de narrador<span class="prd-fmt">16:9</span></p></div>
+              <span class="prd-chip" aria-hidden="true"><i style="--c:#D8C6A0"></i>Lendas Esquecidas</span>
+              <div class="prd-st"><b>Na fila · posição 2</b>começa às 03:05</div>
+              <span class="prd-bt" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M4 2l8 5-8 5z" fill="#0B0B0D"/></svg></span>
+            </div>
+
+            <div class="prd-row">
+              <div class="cp cp-v c-mito" aria-hidden="true"><span class="cp-short">SHORTS</span>
+                <svg viewBox="0 0 60 50" style="left:50%;top:22%;width:78%;transform:translateX(-50%);z-index:2"><path d="M6 18C4 8 10 2 16 4c-4 4-4 10 2 14M54 18c2-10-4-16-10-14 4 4 4 10-2 14" fill="#F2C05A"/><path d="M18 16c4-4 20-4 24 0 3 4 2 14-2 20-3 5-6 9-10 9s-7-4-10-9c-4-6-5-16-2-20z" fill="#1A0303" stroke="#F2C05A" stroke-width="1.5"/><circle cx="24" cy="24" r="2" fill="#FF3B30"/><circle cx="36" cy="24" r="2" fill="#FF3B30"/><circle cx="30" cy="40" r="3" fill="none" stroke="#F2C05A" stroke-width="1.5"/></svg>
+                <span class="a">ELE<br>EXISTIU?</span><span class="cp-dur">0:58</span></div>
+              <div class="prd-tx"><p class="prd-tit">O Minotauro existiu de verdade?</p><p class="prd-sub">Roteiro de 160 palavras · corte rápido<span class="prd-fmt">9:16</span></p></div>
+              <span class="prd-chip" aria-hidden="true"><i style="--c:#F2C05A"></i>Mitos do Mundo</span>
+              <div class="prd-st"><span class="prd-ok">Pronto pra postar</span></div>
+              <span class="prd-bt" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M4 2l8 5-8 5z" fill="#0B0B0D"/></svg></span>
+            </div>
+
+            <div class="prd-row">
+              <div class="cp cp-v c-sono" aria-hidden="true"><span class="cp-short">SHORTS</span><span class="n">7</span><span class="a">fatos do sono que ninguém te contou</span><span class="cp-dur">0:59</span></div>
+              <div class="prd-tx"><p class="prd-tit">7 fatos sobre o sono profundo em 60 segundos</p><p class="prd-sub">Roteiro de 170 palavras · legenda animada<span class="prd-fmt">9:16</span></p></div>
+              <span class="prd-chip" aria-hidden="true"><i style="--c:#FFE04D"></i>60 Segundos</span>
+              <div class="prd-st"><b>Criando capa · 88%</b><div class="prd-barra"><i style="--p:88%"></i></div></div>
+              <span class="prd-bt stop" aria-hidden="true"><svg viewBox="0 0 14 14"><rect x="2" y="2" width="10" height="10" rx="2" fill="#fff"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="passo largo">
+      <div class="txt rv">
+        <div><span class="passo-n" aria-hidden="true">4</span><h3>Revise e clique em Upload</h3></div>
+        <div>
+          <p>Título, descrição, tags e capa já vêm preenchidos. Você só confere, escolhe o dia e o horário, e o Lumeo publica no canal certo.</p>
+          <div class="cta-linha"><a class="btn btn-pri" href="#oferta" data-cta>Quero o Lumeo <span class="seta" aria-hidden="true">→</span></a><span><b>12x R$49,20</b> · acesso vitalício</span></div>
+        </div>
+      </div>
+      <style>
+      .upm{display:block;padding:0 0 22px;border-radius:18px;overflow:hidden;background:#0B0B0D;color:#F2F2F2;text-align:left}
+      .upm-top{display:flex;align-items:center;gap:26px;padding:0 22px;height:56px;border-bottom:1px solid #222}
+      .upm-top .logo{font-size:22px}
+      .upm-abas{display:flex;gap:20px;height:100%}
+      .upm-abas span{display:flex;align-items:center;font-size:.86rem;color:#8C8C8C;position:relative}
+      .upm-abas .on{color:#fff;font-weight:600}
+      .upm-abas .on::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#fff}
+      .upm-tema{margin-left:auto;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid #2A2A2A;background:#141414;font-size:.76rem;color:#B5B5B5}
+      .upm-tema i{width:22px;height:12px;border-radius:999px;background:#333}
+      .upm-sub{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:16px 22px}
+      .upm-sub span{padding:8px 14px;border-radius:999px;font-size:.8rem;color:#9A9A9A;white-space:nowrap}
+      .upm-sub .on{background:#1A1A1A;border:1px solid #2E2E2E;color:#fff;font-weight:600}
+      .upm-sub .on small{color:#8C8C8C;font-weight:500;margin-left:6px;font-size:inherit}
+      .upm-sub .ac{border:1px solid #3A3A3A;color:#fff;font-weight:600}
+      .upm-cota{margin-left:auto;display:flex;align-items:center;gap:8px;background:#141414;border:1px solid #242424}
+      .upm-sub .upm-cota span{padding:0;border-radius:0}
+      .upm-cota b{color:#fff}
+      .upm-pts{letter-spacing:-1px;color:#fff}
+      .upm-pts em{font-style:normal;color:#444}
+      .up-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 22px}
+      .up-card{display:flex;flex-direction:column;padding:12px;border-radius:14px;background:#141414;border:1px solid #242424}
+      .up-thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#1E1E1E}
+      .up-thumb img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+      .up-out{position:absolute;left:6px;top:6px;padding:3px 7px;border-radius:5px;background:rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.18);font:700 .7rem/1.3 ui-monospace,'SF Mono',Menlo,Consolas,monospace;color:#fff}
+      .up-out.alto{border-color:rgba(169,180,255,.7);box-shadow:0 0 12px -3px rgba(169,180,255,.8)}
+      .up-card{-webkit-user-select:none;user-select:none;cursor:default}
+      .up-dur{position:absolute;right:6px;bottom:6px;padding:2px 6px;border-radius:5px;background:rgba(0,0,0,.85);font:700 .7rem/1.3 ui-monospace,'SF Mono',Menlo,Consolas,monospace;color:#fff}
+      .passo .upm .up-tit{margin-top:10px;font-size:.86rem;font-weight:700;line-height:1.3;color:#fff}
+      .passo .upm p{margin:0;max-width:none;font-size:inherit;color:inherit}
+      .passo .upm .up-can{margin-top:7px;display:flex;align-items:center;gap:7px;font-size:.76rem;color:#9A9A9A}
+      .up-av{display:grid;place-items:center;width:15px;height:15px;border-radius:4px;background:#2C2C2C;color:#DADADA;font-size:.58rem;font-weight:700}
+      .up-car{width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid #8C8C8C;margin-left:2px}
+      .passo .upm .up-met{margin-top:5px;font-size:.76rem;color:#9A9A9A}
+      .passo .upm .up-met b{color:#fff;font-weight:700}
+      .passo .upm .up-nota{margin:14px 22px 0;font-size:.74rem;color:#8C8C8C}
+      .up-bts{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+      .up-bts span{padding:6px 10px;border-radius:999px;border:1px solid #333;font-size:.7rem;font-weight:500;color:#E6E6E6;white-space:nowrap}
+      .up-pe{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between}
+      .up-tirar{font-size:.72rem;color:#8C8C8C}
+      .up-enviar{padding:8px 16px;border-radius:999px;background:#fff;color:#0B0B0D;font-size:.78rem;font-weight:700}
+      .js .p3d .upm.tela{transform:translateY(40px) scale(.97)}
+      .js .p3d.on .upm.tela{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+      @media (max-width:1000px){.up-grade{grid-template-columns:repeat(2,minmax(0,1fr))}.upm-cota{margin-left:0}}
+      @media (max-width:600px){.up-grade{grid-template-columns:1fr;padding:0 12px}.upm-top{gap:14px;padding:0 12px;overflow:hidden}.upm-tema{display:none}.upm-sub{padding:12px}}
+      </style>
+      <div class="p3d">
+        <div class="tela upm" role="region" aria-label="Fila de upload do Lumeo com 6 vídeos">
+          <div class="upm-top" aria-hidden="true">
+            <span class="logo">lume<span class="li">o<svg viewBox="0 0 100 100"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></span></span>
+            <div class="upm-abas"><span>Ideias</span><span>Moldes</span><span class="on">Upload</span><span>Painel</span></div>
+            <span class="upm-tema"><i></i>Mudar tema</span>
+          </div>
+          <div class="upm-sub" aria-hidden="true">
+            <span>Produção 7</span><span class="on">Fila de Upload<small>14</small></span><span>Agendados 6</span><span class="ac">+ Adicionar vídeo</span><span class="ac">▶ Produzir tudo</span>
+            <span class="upm-cota"><span class="upm-pts">●●<em>●●●●</em></span><b>2/6</b> · hoje · zera às 04h</span>
+          </div>
+          <div class="up-grade">
+            <article class="up-card">
+              <div class="up-thumb"><img src="img/up/FXJO5fIHidQ.webp" width="640" height="360" loading="lazy" draggable="false" alt="Capa do vídeo What If You Had Infinite IQ on a Deserted ISLAND?"><span class="up-out alto num">45,9x</span><span class="up-dur num">14:33</span></div>
+              <p class="up-tit">What If You Had Infinite IQ on a Deserted ISLAND?</p>
+              <p class="up-can"><span class="up-av" aria-hidden="true">D</span>DOOMPERK<span class="up-car" aria-hidden="true"></span></p>
+              <p class="up-met"><b>2 mi</b> views · <b>31,2 mil</b> inscritos</p>
+              <div class="up-bts" aria-hidden="true"><span>Trocar capa</span><span>Abrir no Explorer</span><span>Editar SEO</span></div>
+              <div class="up-pe" aria-hidden="true"><span class="up-tirar">Tirar da fila</span><span class="up-enviar">Upload</span></div>
+            </article>
+            <article class="up-card">
+              <div class="up-thumb"><img src="img/up/C2Ec4q3KZRw.webp" width="640" height="360" loading="lazy" draggable="false" alt="Capa do vídeo The Real Reason Castro Never Tried to Retake Guantanamo Bay from America"><span class="up-out alto num">18,9x</span><span class="up-dur num">27:28</span></div>
+              <p class="up-tit">The Real Reason Castro Never Tried to Retake Guantanamo Bay from America</p>
+              <p class="up-can"><span class="up-av" aria-hidden="true">O</span>Okeanos History<span class="up-car" aria-hidden="true"></span></p>
+              <p class="up-met"><b>755 mil</b> views · <b>9,33 mil</b> inscritos</p>
+              <div class="up-bts" aria-hidden="true"><span>Trocar capa</span><span>Abrir no Explorer</span><span>Editar SEO</span></div>
+              <div class="up-pe" aria-hidden="true"><span class="up-tirar">Tirar da fila</span><span class="up-enviar">Upload</span></div>
+            </article>
+            <article class="up-card">
+              <div class="up-thumb"><img src="img/up/aTWcLOA8cN0.webp" width="640" height="360" loading="lazy" draggable="false" alt="Capa do vídeo 72 Horas de Terror: O Colapso do Brasil em um Cenário Zumbi - EP 1"><span class="up-out alto num">308,5x</span><span class="up-dur num">35:21</span></div>
+              <p class="up-tit">72 Horas de Terror: O Colapso do Brasil em um Cenário Zumbi - EP 1</p>
+              <p class="up-can"><span class="up-av" aria-hidden="true">M</span>Mistérioverso<span class="up-car" aria-hidden="true"></span></p>
+              <p class="up-met"><b>555 mil</b> views · <b>24,2 mil</b> inscritos</p>
+              <div class="up-bts" aria-hidden="true"><span>Trocar capa</span><span>Abrir no Explorer</span><span>Editar SEO</span></div>
+              <div class="up-pe" aria-hidden="true"><span class="up-tirar">Tirar da fila</span><span class="up-enviar">Upload</span></div>
+            </article>
+            <article class="up-card">
+              <div class="up-thumb"><img src="img/up/HPjnZt7a8-M.webp" width="640" height="360" loading="lazy" draggable="false" alt="Capa do vídeo 5 casos de assombrações que são famosos em Belém do Pará"><span class="up-out alto num">32,5x</span><span class="up-dur num">18:23</span></div>
+              <p class="up-tit">5 casos de assombrações que são famosos em Belém do Pará</p>
+              <p class="up-can"><span class="up-av" aria-hidden="true">M</span>Mistérioverso<span class="up-car" aria-hidden="true"></span></p>
+              <p class="up-met"><b>58,6 mil</b> views · <b>24,2 mil</b> inscritos</p>
+              <div class="up-bts" aria-hidden="true"><span>Trocar capa</span><span>Abrir no Explorer</span><span>Editar SEO</span></div>
+              <div class="up-pe" aria-hidden="true"><span class="up-tirar">Tirar da fila</span><span class="up-enviar">Upload</span></div>
+            </article>
+            <article class="up-card">
+              <div class="up-thumb"><img src="img/up/xEcFJ8Fyat4.webp" width="640" height="360" loading="lazy" draggable="false" alt="Capa do vídeo O LOBISOMEM CONTRA OS CANGACEIROS (causos clássicos)"><span class="up-out num">1,2x</span><span class="up-dur num">42:01</span></div>
+              <p class="up-tit">O LOBISOMEM CONTRA OS CANGACEIROS (causos clássicos)</p>
+              <p class="up-can"><span class="up-av" aria-hidden="true">C</span>Causos de Cordel<span class="up-car" aria-hidden="true"></span></p>
+              <p class="up-met"><b>32,4 mil</b> views · <b>786 mil</b> inscritos</p>
+              <div class="up-bts" aria-hidden="true"><span>Trocar capa</span><span>Abrir no Explorer</span><span>Editar SEO</span></div>
+              <div class="up-pe" aria-hidden="true"><span class="up-tirar">Tirar da fila</span><span class="up-enviar">Upload</span></div>
+            </article>
+            <article class="up-card">
+              <div class="up-thumb"><img src="img/up/Dg0dEX6ZkJQ.webp" width="640" height="360" loading="lazy" draggable="false" alt="Capa do vídeo OS MISTÉRIOS DO ESPAÇO PROFUNDO | DOCUMENTÁRIO 2026"><span class="up-out num">3,4x</span><span class="up-dur num">1:17:10</span></div>
+              <p class="up-tit">OS MISTÉRIOS DO ESPAÇO PROFUNDO | DOCUMENTÁRIO 2026</p>
+              <p class="up-can"><span class="up-av" aria-hidden="true">H</span>Horizonte de Eventos<span class="up-car" aria-hidden="true"></span></p>
+              <p class="up-met"><b>215 mil</b> views · <b>36,7 mil</b> inscritos</p>
+              <div class="up-bts" aria-hidden="true"><span>Trocar capa</span><span>Abrir no Explorer</span><span>Editar SEO</span></div>
+              <div class="up-pe" aria-hidden="true"><span class="up-tirar">Tirar da fila</span><span class="up-enviar">Upload</span></div>
+            </article>
+          </div>
+          <p class="up-nota">Números do YouTube em 07/12/2026. Outlier = views do vídeo divididas pela mediana dos últimos vídeos do canal.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="passo">
+      <div class="txt rv">
+        <span class="passo-n" aria-hidden="true">5</span>
+        <h3>Acompanhe tudo em um painel só</h3>
+        <p>Views, inscritos, AdSense, vendas e parcerias de todos os seus canais, <b>atualizados todo dia</b>. Sem ficar abrindo o YouTube Studio de um por um.</p>
+        <div class="cta-linha"><a class="btn btn-pri" href="#oferta" data-cta>Quero o Lumeo <span class="seta" aria-hidden="true">→</span></a><span><b>12x R$49,20</b> · acesso vitalício</span></div>
+      </div>
+      <div class="p3d"><img class="tela" src="img/painel.webp" width="2000" height="1250" loading="lazy" alt="Painel com a receita total no topo e um cartão por canal"></div>
+    </article>
   </div>
 </section>
 
-<section class="bloco" id="painel" data-aba>
+<style>
+.sec{padding:120px 0;position:relative}
+.sec h2,.estilos h2{font-size:clamp(2.1rem,4.4vw,3.5rem);max-width:17ch}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:48px;align-items:end;margin-bottom:56px}
+.intro p{color:var(--suave);font-size:1.1rem;max-width:46ch}
+.equipe{background:linear-gradient(180deg,var(--noite),var(--fundo2));border-top:1px solid var(--linha)}
+.equipe table{width:100%;border-collapse:collapse;font-size:1.05rem}
+.equipe th{text-align:left;font-weight:500;font-size:.9rem;color:var(--mudo);padding:0 16px 14px 0;border-bottom:1px solid var(--linha2)}
+.equipe tbody tr{transition:background .25s,transform .25s}
+.equipe tbody tr:hover{background:rgba(169,180,255,.045);transform:translateX(6px)}
+.equipe td{padding:20px 16px 20px 0;border-bottom:1px solid var(--linha);vertical-align:top}
+.equipe td:first-child{font-weight:600;font-size:1.22rem;letter-spacing:-.02em;width:28%;padding-left:10px}
+.equipe td.antes{color:var(--mudo);width:36%;text-decoration:line-through;text-decoration-color:rgba(134,139,165,.45)}
+.equipe td.agora{font-weight:600}
+.equipe td.agora::before{content:'';display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--lume);box-shadow:0 0 10px var(--lume);margin-right:10px;vertical-align:.08em}
+.equipe tfoot td{border-bottom:0;padding-top:26px;color:var(--mudo);font-weight:400;font-size:1.05rem}
+.equipe tfoot b{color:var(--branco)}
+@media (max-width:1000px){.intro{grid-template-columns:1fr;gap:24px}}
+@media (max-width:720px){
+  .sec{padding:80px 0}
+  .equipe thead{display:none}
+  .equipe tr{display:grid;padding:18px 0;border-bottom:1px solid var(--linha)}
+  .equipe td{border:0;padding:2px 0!important;width:auto!important}
+  .equipe tfoot tr{border:0}
+}
+</style>
+<section class="sec equipe" id="equipe">
   <div class="wrap">
-    <div class="cab rv">
-      <h2>Todos seus canais em uma tela só.<br>Sem abrir aba de nenhum deles.</h2>
-      <p>Views, inscritos, AdSense, vendas e parcerias de cada canal, <b>atualizados todo dia</b>.</p>
+    <div class="intro rv">
+      <h2>O trabalho de 6 pessoas, dentro de um único programa.</h2>
     </div>
-    <img class="tela rv" src="img/painel.webp" width="2000" height="1250" loading="lazy" alt="Painel com a receita total no topo e um cartão por canal">
-    <div class="mini-cta rv"><a class="btn btn-mini" href="#oferta" data-cta><span>Quero o Lumeo</span> <span class="seta" aria-hidden="true">→</span></a><span class="mini-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="mini-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b> <em class="bf-chip">-20% Black Friday</em></span></div>
+    <table class="rv d1">
+      <thead><tr><th scope="col" style="padding-left:10px">Etapa</th><th scope="col">Como costuma ser</th><th scope="col">No Lumeo</th></tr></thead>
+      <tbody>
+        <tr><td>Achar a ideia</td><td class="antes">Horas rolando o YouTube</td><td class="agora">Busca de virais em qualquer nicho</td></tr>
+        <tr><td>Roteiro</td><td class="antes">Roteirista freelancer</td><td class="agora">Escrito no tom salvo de cada canal</td></tr>
+        <tr><td>Narração</td><td class="antes">Locutor ou gravar a própria voz</td><td class="agora">Voz de IA escolhida por canal</td></tr>
+        <tr><td>Edição</td><td class="antes">Editor cobrando por minuto</td><td class="agora">11 estilos prontos + os que você ensinar</td></tr>
+        <tr><td>Thumbnail</td><td class="antes">Designer ou horas no Canva</td><td class="agora">Capa no padrão visual do canal</td></tr>
+        <tr><td>Título, SEO e postagem</td><td class="antes">Alguém pra escrever, subir e agendar</td><td class="agora">Fila de upload com tudo preenchido</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3">O que sobra pra você: <b>escolher o nicho, revisar e aprovar.</b></td></tr></tfoot>
+    </table>
+    <div class="cta-linha rv d2"><a class="btn btn-pri" href="#oferta" data-cta>Quero o Lumeo <span class="seta" aria-hidden="true">→</span></a><span><b>12x R$49,20</b> · acesso vitalício · 7 dias de garantia</span></div>
   </div>
 </section>
 
+<style>
+.quem{background:var(--fundo2)}
+.quem .intro p{color:var(--suave)}
+.quem-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;perspective:1200px}
+.quem-col{border-radius:18px;padding:36px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out}
+.quem-col.sim{background:linear-gradient(160deg,#1A1E30,#10131C);border:1px solid #3A4066;box-shadow:0 30px 60px -30px rgba(0,0,0,.9),0 0 50px -24px rgba(169,180,255,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+.quem-col.nao{background:transparent;border:1px dashed #33384F}
+.quem-col h3{font-size:1.55rem;letter-spacing:-.03em}
+.quem-col ul{margin-top:22px;display:grid;gap:14px}
+.quem-col li{position:relative;padding-left:32px}
+.quem-col li::before{position:absolute;left:0;top:.1em;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.sim li::before{content:'✓';background:#E9ECFF;color:#07080C;box-shadow:0 0 12px -2px rgba(169,180,255,.8)}
+.nao li{color:var(--mudo)}
+.nao li::before{content:'✕';background:var(--chip);color:var(--mudo)}
+@media (max-width:720px){.quem-grid{grid-template-columns:1fr}.quem-col{padding:26px}}
+</style>
+<section class="sec quem" id="quem">
+  <div class="wrap">
+    <div class="intro rv">
+      <h2>Antes de comprar, veja se é pra você.</h2>
+    </div>
+    <div class="quem-grid">
+      <div class="quem-col sim inclina rv">
+        <h3>É pra você se:</h3>
+        <ul>
+          <li>Quer ter canais no YouTube sem aparecer, sem gravar e sem editar</li>
+          <li>Tem cerca de 30–60 minutos por dia pra escolher ideias e revisar</li>
+          <li>Quer rodar vários canais ao mesmo tempo</li>
+          <li>Topa pagar as IAs de voz e imagem (a partir de ± R$170/mês)</li>
+        </ul>
+      </div>
+      <div class="quem-col nao rv d1">
+        <h3>Não é pra você se:</h3>
+        <ul>
+          <li>Está procurando um jeito de ganhar dinheiro sem fazer absolutamente nada</li>
+          <li>Não quer ter nenhum custo mensal com IA</li>
+          <li>Quer gravar vídeos mostrando o rosto</li>
+          <li>Espera resultado garantido na primeira semana</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cta-linha rv"><a class="btn btn-pri" href="#oferta" data-cta>É pra mim, quero o Lumeo <span class="seta" aria-hidden="true">→</span></a><span><b>12x R$49,20</b> · acesso vitalício · 7 dias de garantia</span></div>
+  </div>
+</section>
+
+<style>
+.oferta{position:relative;padding:120px 0;overflow:hidden;background:radial-gradient(45% 45% at 75% 35%,rgba(169,180,255,.13),transparent 70%),var(--noite);border-top:1px solid var(--linha)}
+.oferta-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px;align-items:start}
+.oferta h2{font-size:clamp(2.1rem,4.4vw,3.5rem);max-width:12ch}
+.inclui{margin-top:36px;display:grid}
+.inclui li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;padding:15px 0;border-top:1px solid var(--linha);transition:padding .25s,background .25s}
+.inclui li:hover{padding-left:10px;background:linear-gradient(90deg,rgba(169,180,255,.06),transparent)}
+.inclui li:last-child{border-bottom:1px solid var(--linha)}
+.inclui b{font-weight:600}
+.inclui span{color:var(--suave);font-size:.96rem}
+.caixa-3d{position:sticky;top:96px;perspective:1200px}
+.caixa{position:relative;border-radius:20px;padding:2px;background:conic-gradient(from var(--ang),#2A2F49,#A9B4FF,#2A2F49 30%,#2A2F49 55%,#E9ECFF,#2A2F49 80%);animation:volta 6s linear infinite;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out;box-shadow:0 40px 90px -40px rgba(0,0,0,.95),0 0 90px -30px rgba(169,180,255,.6)}
+@keyframes volta{to{--ang:360deg}}
+.caixa-in{border-radius:18px;padding:36px;background:linear-gradient(170deg,#161A2A,#0C0E16)}
+.caixa .nome{font-weight:500;color:var(--mudo)}
+.valor{margin-top:10px;font-size:clamp(3.5rem,7vw,4.8rem);font-weight:700;letter-spacing:-.05em;line-height:.9;text-shadow:0 0 40px rgba(169,180,255,.45)}
+.valor small{font-size:.32em;font-weight:600;letter-spacing:-.01em;margin-right:.2em;vertical-align:.95em}
+.avista{margin-top:12px;font-size:1.12rem;color:var(--suave)}
+.avista b{font-weight:600;color:var(--branco)}
+.caixa .btn{margin-top:28px;width:100%;font-size:1.15rem;padding:20px}
+.garantia{margin-top:26px;padding-top:22px;border-top:1px solid var(--linha);display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;font-size:.95rem;color:var(--mudo)}
+.garantia svg{width:44px;height:44px;color:var(--lume)}
+.garantia b{display:block;color:var(--branco);font-size:1.02rem}
+@media (max-width:1000px){.oferta-grid{grid-template-columns:1fr;gap:36px}.caixa-3d{position:static}}
+@media (max-width:720px){.oferta{padding:80px 0}.inclui li{grid-template-columns:1fr;gap:2px}.caixa-in{padding:26px}}
+</style>
 <section class="oferta" id="oferta">
   <div class="wrap oferta-grid">
-    <div>
-      <h2>Tudo que entra no Lumeo</h2>
+    <div class="rv">
+      <h2>Tudo que vem com o Lumeo</h2>
       <ul class="inclui">
-        <li>Treinamento do zero <span>do download ao primeiro vídeo postado, do jeito certo</span></li>
-        <li>Grupo fechado no Discord <span>tira dúvida direto com a nossa equipe</span></li>
-        <li>Busca de virais <span>acha o vídeo que estourou em qualquer nicho</span></li>
-        <li>Fichas dos canais <span>cada canal com o próprio padrão salvo</span></li>
-        <li>Biblioteca de edições <span>12 estilos prontos e você cria quantos quiser</span></li>
-        <li>Produção em lote <span>deixa rodando a noite e acorda com tudo postado</span></li>
-        <li>Painel único <span>acompanha todos os canais no mesmo lugar</span></li>
-        <li>Instalação passo a passo <span>se travar, a gente puxa a chamada</span></li>
-        <li>Novas versões sempre grátis <span>sem taxa extra, pra sempre</span></li>
+        <li><b>Treinamento completo</b><span>do download ao primeiro vídeo postado</span></li>
+        <li><b>Instalação guiada</b><span>se travar, a equipe entra em chamada com você</span></li>
+        <li><b>Grupo no Discord</b><span>com suporte da equipe</span></li>
+        <li><b>Busca de vídeos virais</b><span>em qualquer nicho</span></li>
+        <li><b>Fichas de canal</b><span>padrão de cada canal salvo</span></li>
+        <li><b>11 estilos de edição prontos</b><span>+ quantos você quiser ensinar</span></li>
+        <li><b>Produção em lote</b><span>vários vídeos ao mesmo tempo</span></li>
+        <li><b>Painel de canais</b><span>todos os números em um lugar só</span></li>
+        <li><b>Atualizações vitalícias</b><span>sem pagar de novo</span></li>
       </ul>
     </div>
-    <div class="caixa">
-      <div class="bf-selo so-bf">Black Friday<b>-20%</b></div>
-      <p class="de">Lumeo completo · acesso vitalício</p>
-      <p class="bf-antes so-bf">de <span class="bf-risco">12x R$97</span> por</p>
-      <p class="valor so-normal"><small class="x12">12x</small>R$97</p>
-      <p class="valor so-bf"><span class="bf-novo"><small class="x12">12x</small>R$77,60</span></p>
-      <p class="parc so-normal">ou R$ 937 à vista</p>
-      <p class="parc so-bf">ou R$ 750 à vista <span class="bf-risco">R$ 937</span></p>
-      <p class="bf-eco so-bf">Você economiza <b>R$<span data-conta="187">187</span></b></p>
-      <div class="bf-cd-box so-bf"><p><i>●</i> A oferta acaba em</p><div class="bf-cd" data-cd="grande"></div></div>
-      <a class="btn btn-pri" href="#oferta" data-cta><span class="so-normal">Quero o Lumeo </span><span class="so-bf">Quero com 20% OFF </span><span class="seta" aria-hidden="true">→</span></a>
-      <p class="garantia"><b>Garantia de 7 dias</b></p>
+    <div class="caixa-3d rv d1">
+      <div class="caixa inclina">
+        <div class="caixa-in">
+          <p class="nome">Lumeo completo · Acesso vitalício</p>
+          <p class="valor num"><small>12x</small>R$49,20</p>
+          <p class="avista">ou <b>R$489,99 à vista</b></p>
+          <a class="btn btn-pri" href="#oferta" data-cta>Quero o Lumeo <span class="seta" aria-hidden="true">→</span></a>
+          <div class="garantia">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><path d="M17 24l5 5 9-10"/></svg>
+            <p><b>7 dias de garantia.</b>Instalou, testou e não era o que esperava? Pede o reembolso e recebe o valor de volta.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="faq" id="faq">
+<style>
+.faq{background:var(--fundo2);border-top:1px solid var(--linha)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:56px}
+.faq h2{max-width:10ch}
+.faq-lado p{margin-top:20px;color:var(--suave);max-width:30ch}
+.faq-lado .btn{margin-top:22px}
+details{border-top:1px solid var(--linha);transition:background .25s}
+details:last-of-type{border-bottom:1px solid var(--linha)}
+details:hover,details[open]{background:linear-gradient(90deg,rgba(169,180,255,.05),transparent 70%)}
+summary{list-style:none;cursor:pointer;padding:22px 48px 22px 6px;position:relative;font-weight:600;font-size:1.1rem;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';position:absolute;right:6px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:8px;background:var(--chip);border:1px solid var(--linha2);display:grid;place-items:center;font-weight:500;font-size:1.1rem;color:var(--lume);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p,details ul{padding:0 6px 22px;color:var(--suave);max-width:62ch}
+details[open] > :not(summary){animation:abre .35s ease-out}
+@keyframes abre{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+details p+p{margin-top:-10px}
+.custos{display:grid;gap:6px}
+.custos b{color:var(--branco)}
+@media (max-width:1000px){.faq-grid{grid-template-columns:1fr;gap:28px}}
+</style>
+<section class="sec faq" id="faq">
   <div class="wrap faq-grid">
-    <h2 class="rv">Dúvidas antes de começar</h2>
-    <div class="rv">
-      <details><summary>Preciso saber mexer com IA?</summary><p>Não. Tem um treinamento do zero junto. Você segue o passo a passo e tá pronto pra rodar.</p></details>
-      <details><summary>O treinamento ensina a montar ebook e site de vendas?</summary><p>Sim. Tem um módulo só de monetização: como montar o ebook do seu canal, criar o site de venda e hospedar de graça, do começo ao fim.</p></details>
-      <details><summary>Precisa de PC potente?</summary><p>Não. Roda em qualquer PC comum. Em máquina mais fraca o vídeo só demora um pouco mais pra ficar pronto, nada que atrapalhe.</p></details>
-      <details><summary>Além do Lumeo, paga mensalidade de alguma IA?</summary><p>Sim. O Lumeo é o programa, e as IAs de voz e imagem são a "gasolina" que ele usa pra entregar com qualidade. A gente já escolheu as mais baratas que aguentam o padrão.</p><ul class="custos"><li><b>R$ 170/mês</b> = 200 a 400 vídeos</li><li><b>R$ 440/mês</b> = 600 a 1.200 vídeos</li></ul><p>Quem escolhe quais IAs usar é você. Dá pra deixar esse custo ainda menor.</p></details>
-      <details><summary>Faz vídeo em outro idioma?</summary><p>Sim, em qualquer idioma que o YouTube aceita.</p></details>
-      <details><summary>Tem onde tirar dúvida se eu travar?</summary><p>Sim. Grupo fechado no Discord com a nossa equipe o dia todo.</p></details>
-      <details><summary>Dá pra usar em quantos canais?</summary><p>Sem limite. Pode ter 50 canais no mesmo PC se quiser. As aulas ensinam a criar e cuidar de vários canais com segurança.</p></details>
-      <details><summary>Minhas senhas ficam salvas em algum lugar?</summary><p>Não. O Lumeo roda no seu PC. O login do YouTube é feito numa janela separada do navegador e a IA nunca pede senha nem código no chat.</p></details>
-      <details><summary>Pago de novo a cada atualização?</summary><p>Não. Aparece um aviso no topo do programa quando sai versão nova, você clica, instala e segue. Zero custo. Comprou uma vez, pegou pra sempre.</p></details>
-      <div class="faq-ig"><p>Ficou com mais alguma dúvida? Nos chame no Instagram.</p><a class="btn btn-sec btn-ig" href="https://www.instagram.com/palhacooculto/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span>Chamar no Instagram</span></a></div>
+    <div class="faq-lado rv">
+      <h2>Perguntas que todo mundo faz</h2>
+      <p>Não achou a sua? Mande uma mensagem pra gente no WhatsApp.</p>
+      <a class="btn btn-sec" href="https://wa.me/5515998038280" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Chamar no WhatsApp</a>
+    </div>
+    <div class="rv d1">
+      <details><summary>Preciso entender de IA pra usar?</summary><p>Não. O treinamento te leva do zero até o primeiro vídeo postado.</p></details>
+      <details><summary>Tem custo além do Lumeo?</summary><p>Sim. As IAs de voz e imagem são a “gasolina”.</p><p>Na média, R$170/mês já dá pra fazer 200 a 400 vídeos. Você escolhe as ferramentas e controla o custo.</p></details>
+      <details><summary>Meu computador precisa ser muito potente?</summary><p>Não precisa ser um foguete. A maioria das pessoas roda tranquilamente em notebooks intermediários.</p></details>
+      <details><summary>Funciona em quantos canais?</summary><p>Quantos você quiser. Não tem limite.</p></details>
+      <details><summary>Faz vídeo em outros idiomas?</summary><p>Sim.</p></details>
+      <details><summary>Minhas senhas ficam com alguém?</summary><p>Não. Tudo roda localmente no seu computador.</p></details>
+      <details><summary>E se eu travar em alguma parte?</summary><p>Tem suporte no Discord + possibilidade de chamada com a equipe na instalação.</p></details>
+      <details><summary>Preciso pagar pelas atualizações?</summary><p>Não. Acesso vitalício inclui todas as atualizações futuras.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.fim{position:relative;overflow:hidden;padding:130px 0 120px;text-align:center;background:radial-gradient(45% 55% at 50% 100%,rgba(169,180,255,.18),transparent 70%),var(--noite);border-top:1px solid var(--linha)}
+.fim-estrela{width:64px;height:64px;margin:0 auto 34px;perspective:300px}
+.fim-estrela svg{width:100%;height:100%;fill:#fff;filter:drop-shadow(0 0 16px rgba(169,180,255,.9));animation:roda3d 5s linear infinite;will-change:transform}
+@keyframes roda3d{to{transform:rotateY(360deg)}}
+.fim h2{font-size:clamp(2.4rem,6vw,5rem);max-width:14ch;margin:0 auto;letter-spacing:-.045em;line-height:.98;background:linear-gradient(180deg,#fff 35%,#9FA6CC);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fim-baixo{margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.fim-baixo p{color:var(--mudo);max-width:44ch}
+footer{background:var(--noite);color:var(--mudo);border-top:1px solid var(--linha);padding:28px 0;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer img{height:19px;width:auto;opacity:.7}
+footer a{color:var(--suave)}
+@media (max-width:720px){.fim{padding:90px 0 80px}footer{padding-bottom:100px}}
+</style>
+<section class="fim">
+  <div class="wrap rv">
+    <div class="fim-estrela" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z"/></svg></div>
+    <h2>Seu primeiro vídeo pode estar na fila ainda hoje.</h2>
+    <div class="fim-baixo">
+      <a class="btn btn-pri" href="#oferta" data-cta>Quero o Lumeo <span class="seta" aria-hidden="true">→</span></a>
+      <p>12x de R$49,20 ou R$489,99 à vista. Se não for pra você, 7 dias pra pedir o dinheiro de volta.</p>
     </div>
   </div>
 </section>
 
 </main>
 
-<div class="barra" id="barra" aria-hidden="true">
-  <div class="so-normal"><b><small class="x12">12x</small>R$97</b><span>7 dias de garantia</span></div><div class="so-bf"><b><span class="bf-risco">12x R$97</span><span class="bf-novo"><small class="x12">12x</small>R$77,60</span></b><span class="so-bf">-20% Black Friday · <b data-cd="curto">--</b></span></div>
-  <a class="btn btn-pri" href="#oferta" data-cta tabindex="-1"><span>Quero o Lumeo</span></a>
-</div>
+<footer>
+  <div class="wrap">
+    <span class="logo" aria-label="lumeo">lume<span class="li">o<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></span></span>
+    <p>Dúvidas? <a href="https://wa.me/5515998038280" target="_blank" rel="noopener">Fale com a gente no WhatsApp</a></p>
+  </div>
+</footer>
 
+<style>
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:rgba(7,8,12,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--branco);border-top:1px solid var(--linha2);transform:translateY(110%);transition:transform .25s ease}
+.barra.on{transform:none}
+.barra b{font-size:1.12rem;font-weight:700}
+.barra span{display:block;font-size:.8rem;color:var(--mudo)}
+.barra .btn{padding:12px 18px;font-size:.96rem;box-shadow:0 3px 0 #464D7A}
+.igdm{position:fixed;right:20px;bottom:20px;z-index:45;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--branco)}
+.igdm-txt{background:rgba(16,19,28,.9);backdrop-filter:blur(8px);border:1px solid var(--linha2);border-radius:10px;padding:9px 13px;font-size:.86rem;font-weight:600}
+.igdm-bola{width:52px;height:52px;border-radius:14px;background:linear-gradient(180deg,#fff,#D7DBF3);display:grid;place-items:center;box-shadow:0 4px 0 #464D7A,0 0 30px -6px rgba(169,180,255,.6);transition:transform .15s}
+.igdm:hover .igdm-bola{transform:translateY(-2px)}
+.igdm-bola svg{width:24px;height:24px;fill:none;stroke:#07080C;stroke-width:2}
+.igdm-bola svg.wa{width:26px;height:26px;fill:#07080C;stroke:none}
+.ck{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,4,8,.8);backdrop-filter:blur(6px)}
+.ck.on{display:flex;animation:ck-fundo .2s ease-out}
+.ck-box{position:relative;width:100%;max-width:420px;background:linear-gradient(170deg,#161A2A,#0C0E16);color:var(--branco);border:1px solid #3A4066;border-radius:18px;padding:36px 30px 28px;box-shadow:0 40px 90px -30px rgba(0,0,0,.95),0 0 80px -30px rgba(169,180,255,.6);animation:ck-entra .35s cubic-bezier(.2,.7,.2,1)}
+.ck-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:10px;border:0;background:transparent;color:var(--mudo);font-size:24px;line-height:1;cursor:pointer}
+.ck-x:hover{background:var(--chip);color:var(--branco)}
+.ck-box h2{font-size:1.65rem;letter-spacing:-.03em}
+.ck-sub{margin-top:8px;color:var(--suave);font-size:.96rem}
+.ck form{margin-top:24px;display:grid;gap:16px}
+.ck label{display:grid;gap:6px;font-size:.92rem;font-weight:600}
+.ck input{width:100%;background:#0A0C14;border:1px solid var(--linha2);border-radius:10px;padding:14px 16px;font:500 1rem/1.2 var(--f);color:var(--branco);outline:none;transition:border-color .15s,box-shadow .15s}
+.ck input::placeholder{color:#5D6280}
+.ck input:focus{border-color:var(--lume);box-shadow:0 0 0 3px rgba(169,180,255,.18)}
+.ck input[aria-invalid="true"]{border-color:#E0626A}
+.ck .erro{min-height:1.2em;margin:-6px 0 0;font-size:.86rem;font-weight:600;color:#F08A90}
+.ck .btn{width:100%;padding:18px;font-size:1.1rem}
+.ck .seguro{margin-top:16px;text-align:center;font-size:.86rem;color:var(--mudo)}
+@keyframes ck-fundo{from{opacity:0}to{opacity:1}}
+@keyframes ck-entra{from{opacity:0;transform:perspective(900px) rotateX(14deg) translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+body.ck-aberto{overflow:hidden}
+@media (max-width:720px){.barra{display:flex}.igdm{bottom:88px;right:14px}.igdm-txt{display:none}}
+</style>
+<div class="barra" id="barra" aria-hidden="true">
+  <div><b class="num">12x R$49,20</b><span>7 dias de garantia</span></div>
+  <a class="btn btn-pri" href="#oferta" data-cta tabindex="-1">Quero o Lumeo</a>
+</div>
 
 <div class="ck" id="ck" role="dialog" aria-modal="true" aria-labelledby="ck-titulo" hidden>
   <div class="ck-box">
     <button class="ck-x" type="button" id="ck-x" aria-label="Fechar">×</button>
-    <p class="logo" id="ck-titulo" aria-label="lumeo">lume<span class="li">o<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></span></p>
-    <p class="ck-bf so-bf"><b>Black Friday</b> -R$187 já aplicado · acaba em <span class="cd" data-cd="curto">--</span></p>
+    <h2 id="ck-titulo">Falta pouco</h2>
+    <p class="ck-sub">Preencha seus dados e siga para o pagamento seguro.</p>
     <form id="ck-form" novalidate>
       <label>Nome<input id="ck-nome" name="name" type="text" autocomplete="name" placeholder="Seu nome completo" required></label>
       <label>Email<input id="ck-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" required></label>
       <label>WhatsApp<input id="ck-zap" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 91234-5678" required></label>
       <p class="erro" id="ck-erro" role="alert"></p>
-      <button class="btn btn-pri" type="submit"><span>Prosseguir para a compra</span> <span class="seta" aria-hidden="true">→</span></button>
+      <button class="btn btn-pri" type="submit"><span>Ir para o pagamento</span></button>
     </form>
-    <p class="seguro">Pagamento seguro · Garantia de 7 dias</p>
+    <p class="seguro">Pagamento seguro pela Kiwify, com 7 dias de garantia</p>
   </div>
 </div>
 
+<a class="igdm" href="https://wa.me/5515998038280" target="_blank" rel="noopener" aria-label="Dúvidas? Fale com nossa equipe pelo WhatsApp"><span class="igdm-txt">Dúvidas? Chama a gente</span><span class="igdm-bola"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span></a>
+
 <script>
+var semMov=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // estrela no centro do o: desenha a letra num canvas e acha o meio da tinta pelos pixels
 (function(){
   function c(){document.querySelectorAll('.logo .li').forEach(function(s){
@@ -811,10 +1067,132 @@ body.bf .barra{border-top:2px solid var(--neon);box-shadow:0 -10px 30px -10px rg
     var d=x.getImageData(0,0,W,H).data,mn=W,mx=-1,tn=H,tx=-1;
     for(var row=0;row<H;row++){for(var col=0;col<W;col++){if(d[(row*W+col)*4+3]>128){if(col<mn)mn=col;if(col>mx)mx=col;if(row<tn)tn=row;if(row>tx)tx=row;}}}
     if(mx<0)return;
-    // posição vertical: compara a tinta do canvas com a caixa real do span
-    var m=x.measureText('o'),asc=m.fontBoundingBoxAscent||fs*1.05,dsc=m.fontBoundingBoxDescent||fs*.35,h=s.getBoundingClientRect().height;if(!h)return;var top=by-asc-(h-(asc+dsc))/2;
+    var m=x.measureText('o'),asc=m.fontBoundingBoxAscent||fs*1.05,dsc=m.fontBoundingBoxDescent||fs*.35,hh=s.getBoundingClientRect().height;if(!hh)return;var top=by-asc-(hh-(asc+dsc))/2;
     s.style.setProperty('--sx',(((mn+mx+1)/2)-o)+'px');s.style.setProperty('--sy',(((tn+tx+1)/2)-top)+'px');});}
-  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(c);window.addEventListener('load',c);window.addEventListener('resize',c);
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(c);addEventListener('load',c);addEventListener('resize',c);
+})();
+
+// painel de ideias: "há X dias/semanas/meses" calculado pela data de publicação de cada vídeo
+(function(){
+  var hoje=new Date();hoje.setHours(0,0,0,0);
+  document.querySelectorAll('.id-card[data-pub]').forEach(function(a){
+    var p=a.dataset.pub.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]),dias=Math.max(0,Math.round((hoje-d)/864e5)),t;
+    if(dias<1)t='hoje';else if(dias<7)t='há '+dias+(dias>1?' dias':' dia');else if(dias<30){var s=Math.floor(dias/7);t='há '+s+(s>1?' semanas':' semana')}
+    else if(dias<365){var m=Math.floor(dias/30);t='há '+m+(m>1?' meses':' mês')}else{var y=Math.floor(dias/365);t='há '+y+(y>1?' anos':' ano')}
+    a.querySelector('.id-quando').textContent=' · '+t;
+  });
+})();
+
+// poeira de luz no topo + brilho que segue o mouse
+(function(){
+  var hero=document.getElementById('hero'),cv=document.getElementById('poeira');
+  if(!cv||semMov)return;
+  var x=cv.getContext('2d'),W=0,H=0,dpr=Math.min(2,devicePixelRatio||1),pts=[];
+  function tam(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  var tamObs=new ResizeObserver(tam);tamObs.observe(cv);tam();
+  var n=Math.round(Math.min(90,W/14));
+  for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,v:Math.random()*.25+.05,a:Math.random()*Math.PI*2});
+  var visivel=true,parado=false,heroObs=new IntersectionObserver(function(es){visivel=es[0].isIntersecting;if(visivel&&parado){parado=false;requestAnimationFrame(quadro)}});heroObs.observe(hero);
+  var mouse={x:0,y:0,on:false};
+  hero.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.on=true});
+  hero.addEventListener('pointerleave',function(){mouse.on=false});
+  function quadro(){
+    if(!visivel||document.hidden){parado=true;return}
+    if(visivel){x.clearRect(0,0,W,H);
+      pts.forEach(function(p){p.y-=p.v;p.a+=.02;p.x+=Math.sin(p.a)*.15;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}});
+      // constelação: linhas finas entre estrelas próximas e até o mouse
+      var L=110*110;x.lineWidth=.6;
+      for(var i=0;i<pts.length;i++){var a=pts[i];
+        for(var j=i+1;j<pts.length;j++){var b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
+          if(d<L){x.strokeStyle='rgba(169,180,255,'+(.16*(1-d/L)).toFixed(3)+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+        if(mouse.on){var mx=a.x-mouse.x,my=a.y-mouse.y,md=mx*mx+my*my;if(md<90*90){x.strokeStyle='rgba(220,226,255,'+(.18*(1-md/8100)).toFixed(3)+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(mouse.x,mouse.y);x.stroke()}}}
+      pts.forEach(function(p){var o=.25+.35*Math.sin(p.a*1.3);x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle='rgba(200,208,255,'+Math.max(.05,o)+')';x.fill()})}
+    requestAnimationFrame(quadro);
+  }
+  requestAnimationFrame(quadro);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&parado&&visivel){parado=false;requestAnimationFrame(quadro)}});
+  if(matchMedia('(pointer:fine)').matches){
+    var luz=document.getElementById('luz-mouse'),lx=0,ly=0,ax=0,ay=0,anda=false;
+    function segue(){ax+=(lx-ax)*.08;ay+=(ly-ay)*.08;luz.style.transform='translate('+ax.toFixed(1)+'px,'+ay.toFixed(1)+'px)';
+      if(Math.abs(lx-ax)>.5||Math.abs(ly-ay)>.5)requestAnimationFrame(segue);else anda=false}
+    hero.addEventListener('pointerenter',function(e){var r=hero.getBoundingClientRect();lx=ax=e.clientX-r.left;ly=ay=e.clientY-r.top;luz.style.transform='translate('+ax+'px,'+ay+'px)';luz.classList.add('on')});
+    hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();lx=e.clientX-r.left;ly=e.clientY-r.top;luz.classList.add('on');if(!anda){anda=true;requestAnimationFrame(segue)}});
+    hero.addEventListener('pointerleave',function(){luz.classList.remove('on')});
+  }
+})();
+
+// entradas ao rolar, telas 3D e números que sobem
+(function(){
+  var alvos=document.querySelectorAll('.rv,.p3d');
+  if(semMov||!('IntersectionObserver' in window)){alvos.forEach(function(e){e.classList.add('on')});return}
+  var revObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');revObs.unobserve(e.target);
+    e.target.querySelectorAll('[data-conta]').forEach(conta)}})},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+  alvos.forEach(function(e){revObs.observe(e)});
+  function conta(el){var fim=+el.dataset.conta,suf=el.dataset.suf||'',t0=0;
+    requestAnimationFrame(function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(fim*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f)})}
+})();
+
+// inclinação 3D que acompanha o mouse (telas e cartões)
+(function(){
+  if(semMov||!matchMedia('(pointer:fine)').matches)return;
+  document.querySelectorAll('.p3d .tela,.inclina').forEach(function(el){
+    var forca=(el.classList.contains('ideias')||el.classList.contains('upm')||el.classList.contains('prd'))?2:el.classList.contains('tela')?6:8;
+    var pend=false,ult=null;
+    el.addEventListener('pointermove',function(e){ult=e;if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;var e=ult;var r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+      el.classList.add('mexe');el.style.setProperty('--ry',(px*forca).toFixed(2)+'deg');el.style.setProperty('--rx',(-py*forca).toFixed(2)+'deg')})});
+    el.addEventListener('pointerleave',function(){el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg');setTimeout(function(){el.classList.remove('mexe')},250)});
+  });
+})();
+
+// rolo de estilos em 3D: 5 cards por vez, setas em loop, só o card do centro toca; clique abre o vídeo do estilo
+(function(){
+  var rolo=document.getElementById('rolo'),figs=[].slice.call(rolo.querySelectorAll('figure')),centro=-1;
+  function passo(){return figs[1].offsetLeft-figs[0].offsetLeft}
+  function anda(dir){var max=rolo.scrollWidth-rolo.clientWidth,b=semMov?'auto':'smooth';
+    if(dir>0&&rolo.scrollLeft>=max-4)rolo.scrollTo({left:0,behavior:b});
+    else if(dir<0&&rolo.scrollLeft<=4)rolo.scrollTo({left:max,behavior:b});
+    else rolo.scrollBy({left:dir*passo(),behavior:b})}
+  document.querySelectorAll('[data-rolo]').forEach(function(b){b.addEventListener('click',function(){anda(+b.dataset.rolo)})});
+  rolo.addEventListener('keydown',function(e){if(e.target!==rolo)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();anda(e.key==='ArrowRight'?1:-1)}});
+  // todos os vídeos que aparecem na tela tocam sozinhos, em loop, sem precisar clicar
+  var naTela=new Set(),janelaAberta=false;
+  function tocaCentro(){figs.forEach(function(f){var v=f.querySelector('video');
+    if(naTela.has(v)&&!janelaAberta){v.preload='auto';if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}}else if(!v.paused)v.pause()})}
+  if('IntersectionObserver' in window){
+    var vidObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)naTela.add(e.target);else naTela.delete(e.target)});tocaCentro()},{threshold:.15});
+    figs.forEach(function(f){vidObs.observe(f.querySelector('video'))});
+  }else figs.forEach(function(f){naTela.add(f.querySelector('video'))});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)tocaCentro()});
+  var pend=false;
+  function gira(){pend=false;var r=rolo.getBoundingClientRect(),cx=r.left+r.width/2,melhor=1e9,c=0;
+    figs.forEach(function(f,i){var fr=f.getBoundingClientRect(),dd=fr.left+fr.width/2-cx,d=dd/(r.width/2);if(Math.abs(dd)<melhor){melhor=Math.abs(dd);c=i}
+      if(!semMov){d=Math.max(-1.2,Math.min(1.2,d));f.style.setProperty('--ry',(-d*26).toFixed(1)+'deg');f.style.setProperty('--sc',(1-Math.abs(d)*.08).toFixed(3))}});
+    if(c!==centro){if(figs[centro])figs[centro].classList.remove('centro');centro=c;figs[c].classList.add('centro')}}
+  rolo.addEventListener('scroll',function(){if(!pend){pend=true;requestAnimationFrame(gira)}},{passive:true});
+  addEventListener('resize',gira);gira();
+  // janela do vídeo
+  var vj=document.getElementById('vj'),vv=document.getElementById('vj-video'),nome=document.getElementById('vj-nome'),txt=document.getElementById('vj-txt'),tt=document.getElementById('vj-tt'),atual=0,volta=null;
+  function mostra(i){atual=(i+figs.length)%figs.length;var b=figs[atual].querySelector('.est');
+    nome.textContent=b.dataset.nome;var pv=b.querySelector('video');vv.src=b.dataset.full||pv.getAttribute('src');vv.poster=pv.getAttribute('poster');
+    if(b.dataset.tt){tt.href=b.dataset.tt;tt.hidden=false;txt.textContent=b.dataset.ref?'Vídeo de referência deste estilo. Ele também está no TikTok.':'Prévia do estilo no Lumeo. O vídeo de referência original está no TikTok.'}
+    else{tt.hidden=true;txt.textContent='Exemplo de vídeo editado neste estilo pelo Lumeo.'}
+    vv.muted=false;var p=vv.play();if(p&&p.catch)p.catch(function(e){if(e&&e.name==='NotAllowedError'){vv.muted=true;var q=vv.play();if(q&&q.catch)q.catch(function(){})}})}
+  vv.addEventListener('loadedmetadata',function(){var dt=vv.videoWidth>=vv.videoHeight;vv.classList.toggle('deitado',dt);vv.style.aspectRatio=dt?vv.videoWidth+'/'+vv.videoHeight:''});
+  function abre(i){volta=document.activeElement;janelaAberta=true;tocaCentro();vj.hidden=false;vj.classList.add('on');document.body.classList.add('ck-aberto');mostra(i);document.getElementById('vj-x').focus()}
+  function fecha(){vv.pause();vv.removeAttribute('src');vv.load();vj.classList.remove('on');vj.hidden=true;document.body.classList.remove('ck-aberto');janelaAberta=false;tocaCentro();if(volta)volta.focus()}
+  figs.forEach(function(f,i){f.querySelector('.est').addEventListener('click',function(){abre(i)})});
+  document.getElementById('vj-x').addEventListener('click',fecha);
+  document.getElementById('vj-ant').addEventListener('click',function(){mostra(atual-1)});
+  document.getElementById('vj-prox').addEventListener('click',function(){mostra(atual+1)});
+  vj.addEventListener('click',function(e){if(e.target===vj)fecha()});
+  document.addEventListener('keydown',function(e){if(vj.hidden)return;if(e.key==='Escape')fecha();else if(e.key==='ArrowRight'&&e.target.tagName!=='VIDEO')mostra(atual+1);else if(e.key==='ArrowLeft'&&e.target.tagName!=='VIDEO')mostra(atual-1)});
+})();
+
+// barra de compra no celular: some no topo e na oferta
+(function(){
+  var b=document.getElementById('barra'),of=document.getElementById('oferta');
+  function f(){var r=of.getBoundingClientRect();var naOferta=r.top<innerHeight&&r.bottom>0;b.classList.toggle('on',scrollY>innerHeight*.8&&!naOferta)}
+  addEventListener('scroll',f,{passive:true});f();
 })();
 
 // ---- checkout preenchido: o botão de comprar abre o pop-up, e o "Prosseguir" leva pra Kiwify com nome, email e WhatsApp ----
@@ -880,7 +1258,6 @@ const ORIGEM = (function(){
       utm_source: ORIGEM.s, utm_medium: ORIGEM.m,
       utm_content: ORIGEM.t, pagina: location.href.split('?')[0]};
     const u = new URL(CHECKOUT);
-    if (document.body.classList.contains('bf')) u.searchParams.set('coupon', 'BLACK');   // Black Friday: Kiwify já abre com o desconto
     u.searchParams.set('name', n); u.searchParams.set('email', em); u.searchParams.set('phone', dz);
     q.forEach((v, k) => { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });   // repassa UTMs
     if (!u.searchParams.has('utm_source') && ORIGEM.s !== 'direto') {   // Kiwify também vê a origem descoberta
@@ -902,87 +1279,91 @@ const ORIGEM = (function(){
     addEventListener('pageshow', ev => { if (ev.persisted) { btn.disabled = false; btn.innerHTML = txt; foi = false; } });
   });
 })();
-
-// aba do topo acompanha a seção (igual ao sublinhado do Lumeo)
-(function(){
-  var links={}; document.querySelectorAll('.abas a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.isIntersecting){Object.values(links).forEach(function(a){a.classList.remove('on')}); if(links[e.target.id]) links[e.target.id].classList.add('on');}
-  });},{rootMargin:'-45% 0px -50% 0px'});
-  document.querySelectorAll('[data-aba]').forEach(function(s){io.observe(s)});
-})();
-
-// entrada ao rolar (com garantia de aparecer)
-(function(){
-  var els=document.querySelectorAll('.rv');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vis')});return;}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
-  els.forEach(function(e){io.observe(e)});
-  // garantia: só revela o que já ficou ACIMA da tela (ex.: pulo por âncora), nunca o que ainda vem abaixo
-  addEventListener('scroll',function(){els.forEach(function(e){if(!e.classList.contains('vis')&&e.getBoundingClientRect().bottom<0)e.classList.add('vis')})},{passive:true});
-})();
-
-// prévias dos estilos tocam só quando aparecem
-(function(){
-  var calmo=matchMedia('(prefers-reduced-motion: reduce)').matches; if(calmo) return;
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){
-    var v=e.target; if(e.isIntersecting){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});} else v.pause();
-  });},{threshold:.25});
-  document.querySelectorAll('.fita video').forEach(function(v){io.observe(v)});
-})();
-
-// barra de compra no celular: some no topo e na oferta
-(function(){
-  var b=document.getElementById('barra'),of=document.getElementById('oferta');
-  function f(){var r=of.getBoundingClientRect();var naOferta=r.top<innerHeight&&r.bottom>0;b.classList.toggle('on',scrollY>innerHeight*.8&&!naOferta);}
-  addEventListener('scroll',f,{passive:true});f();
-})();
 </script>
+
+<style>
+/* barra de progresso de leitura */
+.progresso{position:fixed;left:0;top:0;height:2px;width:100%;z-index:60;transform-origin:0 50%;transform:scaleX(var(--pr,0));background:linear-gradient(90deg,transparent,var(--lume) 40%,#fff);box-shadow:0 0 12px rgba(169,180,255,.8);pointer-events:none}
+/* estrelas cadentes no topo */
+.cadente{position:absolute;z-index:-1;top:var(--t);left:var(--l);width:150px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(169,180,255,.5) 30%,transparent);transform:rotate(-24deg);transform-origin:0 50%;opacity:0;pointer-events:none;animation:cai 1.3s ease-out forwards}
+.cadente::before{content:'';position:absolute;left:-2px;top:-2px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 10px 2px rgba(200,208,255,.9)}
+@keyframes cai{0%{opacity:0;transform:rotate(-24deg) translateX(0) scaleX(.3)}15%{opacity:1}100%{opacity:0;transform:rotate(-24deg) translateX(-420px) scaleX(1)}}
+/* títulos acendem palavra por palavra */
+.js .ac-t .w{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(.35em);transition:opacity .6s ease,filter .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*60ms)}
+.js .on .ac-t .w,.js .ac-t.on .w{opacity:1;filter:none;transform:none}
+/* luz que segue o mouse dentro dos cartões */
+.holo{position:relative;isolation:isolate}
+.holo::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--hx,50%) var(--hy,50%),rgba(169,180,255,.16),transparent 60%);z-index:1}
+.holo:hover::after{opacity:1}
+/* rastro de estrelas do cursor */
+#rastro{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
+/* botões principais com leve atração magnética */
+.btn-pri{translate:var(--bx,0) var(--by,0);transition:transform .18s ease,box-shadow .18s ease,translate .25s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.js .ac-t .w{opacity:1;filter:none;transform:none}.cadente,#rastro{display:none}}
+</style>
+<div class="progresso" id="progresso" aria-hidden="true"></div>
+<canvas id="rastro" aria-hidden="true"></canvas>
 <script>
-// ---- Black Friday: contador, número subindo e confete na caixa ----
-(function(){
-  var B=document.body,p2=function(n){return (n<10?'0':'')+n},ant='';
-  var grandes=[].slice.call(document.querySelectorAll('[data-cd="grande"]')),curtos=[].slice.call(document.querySelectorAll('[data-cd="curto"]'));
-  var nomes=['dias','horas','min','seg'];
-  grandes.forEach(function(g){g.innerHTML=nomes.map(function(n,i){return (i?'<i class="sep">:</i>':'')+'<div class="u'+(i==3?' u-s':'')+'"><b><span class="d">0</span><span class="d">0</span></b><small>'+n+'</small></div>'}).join('')});
-  function tick(){
-    var ms=BF_FIM-Date.now();
-    if(ms<=0){B.classList.remove('bf');return false}
-    var s=Math.floor(ms/1000),p=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60],txt=p.map(p2).join('');
-    grandes.forEach(function(g){
-      var ds=g.querySelectorAll('.d');
-      for(var i=0;i<8;i++)if(ds[i].textContent!==txt[i]){var n=document.createElement('span');n.className='d'+(ant?' vira':'');n.textContent=txt[i];ds[i].parentNode.replaceChild(n,ds[i])}
-      var us=g.querySelector('.u-s');if(ant){us.classList.remove('bate');void us.offsetWidth;us.classList.add('bate')}
-    });
-    var c=(p[0]?p[0]+'d ':'')+p2(p[1])+':'+p2(p[2])+':'+p2(p[3]);
-    curtos.forEach(function(e){e.textContent=c});
-    ant=txt;return true;
-  }
-  if(!tick())return;
-  (function laco(){setTimeout(function(){if(tick())laco()},1000-Date.now()%1000+15)})();
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
-  // -R$187 sobe de 0 quando aparece
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(!e.isIntersecting)return;io.unobserve(e.target);
-    var el=e.target,alvo=+el.dataset.conta,atraso=el.closest('.hero')?500:200,t0=0;
-    el.textContent='0';
-    setTimeout(function(){requestAnimationFrame(function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(alvo*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})},atraso);
-  })},{threshold:.6});
-  document.querySelectorAll('[data-conta]').forEach(function(e){io.observe(e)});
-  // confete saindo do selo quando a caixa aparece
-  var cx=document.querySelector('.caixa'),selo=document.querySelector('.bf-selo');
-  if(cx&&selo){var io2=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io2.disconnect();
-    var cores=['#39FF6A','#ffffff','#39FF6A','#B6FFC8','#0A0A0A'];
-    for(var i=0;i<46;i++){var d=document.createElement('i');d.className='bf-confete';d.style.background=cores[i%cores.length];
-      d.style.right='20px';d.style.top='0';cx.appendChild(d);
-      var a=(-170+Math.random()*160)*Math.PI/180,v=140+Math.random()*260,dx=Math.cos(a)*v,dy=Math.sin(a)*v,r=Math.random()*720-360;
-      d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+dx*.7+'px,'+dy*.7+'px) rotate('+r*.5+'deg)',opacity:1,offset:.45},
-        {transform:'translate('+dx+'px,'+(dy+260)+'px) rotate('+r+'deg)',opacity:0}],{duration:1500+Math.random()*700,easing:'cubic-bezier(.2,.7,.4,1)',delay:300,fill:'both'}).onfinish=(function(x){return function(){x.remove()}})(d);}
-  },{threshold:.45});io2.observe(cx)}
-})();
-</script>
+{
+  const finoMouse=matchMedia('(pointer:fine)').matches;
 
-<!-- botão flutuante: dúvidas → DM do Instagram -->
-<a class="igdm" href="https://ig.me/m/palhacooculto" target="_blank" rel="noopener" aria-label="Dúvidas? Fale com nossa equipe pelo Instagram"><span class="igdm-txt">Dúvidas? Fale com nossa equipe</span><span class="igdm-bola"><svg class="igdm-ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle class="igdm-pt" cx="17.4" cy="6.6" r="1.15"/></svg><svg class="igdm-estrela" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></span></a>
+
+  // desempenho: pausa as animações contínuas das seções que estão fora da tela
+  if('IntersectionObserver' in window){const foraObs=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('fora',!e.isIntersecting)),{rootMargin:'150px 0px'});
+    document.querySelectorAll('.hero,.passos,.estilos,.oferta,.fim').forEach(s=>foraObs.observe(s))}
+  // barra de progresso de leitura no topo
+  const barra=document.getElementById('progresso');
+  let pendPr=false;
+  const atualizaPr=()=>{pendPr=false;const max=document.documentElement.scrollHeight-innerHeight;barra.style.setProperty('--pr',max>0?Math.min(1,scrollY/max).toFixed(4):0)};
+  addEventListener('scroll',()=>{if(!pendPr){pendPr=true;requestAnimationFrame(atualizaPr)}},{passive:true});atualizaPr();
+
+  // títulos das seções acendem palavra por palavra (sem mexer nos títulos com degradê)
+  document.querySelectorAll('.sec h2,.estilos h2,.oferta h2,.passo h3').forEach(t=>{
+    if(t.closest('.hero,.fim'))return;
+    const palavras=t.textContent.trim().split(/\s+/);
+    t.setAttribute('aria-label',t.textContent.trim());
+    t.innerHTML='';palavras.forEach((p,i)=>{const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i);s.setAttribute('aria-hidden','true');s.textContent=p;t.appendChild(s);t.appendChild(document.createTextNode(' '))});
+    t.classList.add('ac-t');
+  });
+  if(semMov||!('IntersectionObserver' in window))document.querySelectorAll('.ac-t').forEach(t=>t.classList.add('on'));
+  else{const titObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');titObs.unobserve(e.target)}}),{threshold:.4});document.querySelectorAll('.ac-t').forEach(t=>titObs.observe(t))}
+
+  // luz que segue o mouse nos cartões
+  if(finoMouse)document.querySelectorAll('.quem-col,.up-card,.caixa-in,.id-card').forEach(c=>{
+    c.classList.add('holo');
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--hx',(e.clientX-r.left)+'px');c.style.setProperty('--hy',(e.clientY-r.top)+'px')});
+  });
+
+  if(!semMov){
+    // estrelas cadentes no topo, de tempos em tempos
+    const hero=document.getElementById('hero');
+    let heroNaTela=true;const cadObs=new IntersectionObserver(es=>{heroNaTela=es[0].isIntersecting});cadObs.observe(hero);
+    const solta=()=>{if(heroNaTela&&!document.hidden){const s=document.createElement('span');s.className='cadente';
+      s.style.setProperty('--t',(5+Math.random()*35)+'%');s.style.setProperty('--l',(45+Math.random()*55)+'%');hero.appendChild(s);setTimeout(()=>s.remove(),1500)}
+      setTimeout(solta,2600+Math.random()*3400)};
+    setTimeout(solta,3200);
+
+    if(finoMouse){
+      // botões principais puxam levemente na direção do mouse
+      document.querySelectorAll('.btn-pri').forEach(b=>{
+        b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--bx',((e.clientX-r.left-r.width/2)*.18).toFixed(1)+'px');b.style.setProperty('--by',((e.clientY-r.top-r.height/2)*.28).toFixed(1)+'px')});
+        b.addEventListener('pointerleave',()=>{b.style.setProperty('--bx','0px');b.style.setProperty('--by','0px')});
+      });
+
+      // rastro de estrelinhas que segue o cursor
+      const cv=document.getElementById('rastro'),x=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);let W=0,H=0;
+      const tam=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};tam();addEventListener('resize',tam);
+      const fa=[];let ux=-1,uy=-1,rodando=false;
+      addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const dx=e.clientX-ux,dy=e.clientY-uy;
+        if(ux<0||dx*dx+dy*dy>90){ux=e.clientX;uy=e.clientY;fa.push({x:ux,y:uy,v:1,r:Math.random()*1.6+.8,dx:(Math.random()-.5)*.6,dy:Math.random()*.5+.2});if(fa.length>40)fa.shift();if(!rodando){rodando=true;requestAnimationFrame(desenha)}}},{passive:true});
+      function desenha(){x.clearRect(0,0,W,H);
+        for(let i=fa.length-1;i>=0;i--){const f=fa[i];f.v-=.025;f.x+=f.dx;f.y+=f.dy;if(f.v<=0){fa.splice(i,1);continue}
+          const s=f.r*(1+f.v);x.globalAlpha=f.v*.9;x.fillStyle='#E4E8FF';x.beginPath();x.moveTo(f.x,f.y-s*2.2);x.quadraticCurveTo(f.x,f.y,f.x+s*2.2,f.y);x.quadraticCurveTo(f.x,f.y,f.x,f.y+s*2.2);x.quadraticCurveTo(f.x,f.y,f.x-s*2.2,f.y);x.quadraticCurveTo(f.x,f.y,f.x,f.y-s*2.2);x.fill()}
+        x.globalAlpha=1;if(fa.length)requestAnimationFrame(desenha);else{rodando=false;x.clearRect(0,0,W,H)}}
+    }
+  }
+}
+</script>
 </body>
 </html>
