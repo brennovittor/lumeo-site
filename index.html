@@ -187,6 +187,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .vagas-por{font-size:clamp(1.7rem,3.4vw,2.2rem);font-weight:700;letter-spacing:-.03em;color:var(--branco);line-height:1.1;text-shadow:0 0 30px rgba(169,180,255,.35)}
 .vagas-avista{color:var(--suave);font-size:1rem}
 .vagas-extra{color:var(--mudo);font-size:.9rem;margin-top:2px}
+@media (max-width:480px){.vagas-tag{font-size:.68rem;letter-spacing:.02em;padding:5px 11px;max-width:100%;text-align:center}}
 .de-preco{margin-top:8px}
 footer .logo{font-size:20px;color:var(--mudo)}
 @media (max-width:720px){
@@ -400,7 +401,69 @@ footer .logo{font-size:20px;color:var(--mudo)}
           <div class="cta-linha"><a class="btn btn-pri" href="#oferta" data-cta>Quero o Lumeo <span class="seta" aria-hidden="true">→</span></a><span><b>12x R$49,20</b> · acesso vitalício</span></div>
         </div>
       </div>
-      <div class="p3d"><img class="tela" src="img/moldes-canais.webp" width="2000" height="492" loading="lazy" alt="Fichas de sete canais, cada uma com o próprio padrão salvo"></div>
+      <div class="p3d">
+        <style>
+          .js .p3d .mld.tela{transform:translateY(40px) scale(.97)}
+          .js .p3d.on .mld.tela{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+          .mld{background:#08090d;overflow:hidden;font-size:13px}
+          .mld-corpo{padding:18px 20px 22px}
+          .mld-tit{display:flex;align-items:baseline;gap:8px;margin:0 0 12px;font-weight:700;font-size:15px;color:var(--branco)}
+          .mld-tit small{font-weight:500;font-size:12px;color:var(--mudo)}
+          .mld-canais{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+          .mld-canal{border:1px solid var(--linha);border-radius:12px;background:#101119;padding:12px;min-height:74px;display:flex;flex-direction:column;justify-content:space-between}
+          .mld-canal b{color:var(--branco);font-size:12.5px;font-weight:600}
+          .mld-canal span{font-size:18px;line-height:1}
+          .mld-canal em{font-style:normal;font-size:10.5px;color:var(--mudo)}
+          .mld-canal.ativo{border-color:rgba(169,180,255,.55);box-shadow:0 0 0 1px rgba(169,180,255,.25),0 0 24px -8px rgba(169,180,255,.5)}
+          .mld-canal.novo{border-style:dashed;align-items:center;justify-content:center;color:var(--mudo);font-size:12px}
+          .mld-estilos{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+          .mld-est{margin:0;position:relative;aspect-ratio:9/14;border-radius:10px;overflow:hidden;background:#14151f;border:1px solid var(--linha)}
+          .mld-est img{width:100%;height:100%;object-fit:cover;display:block}
+          .mld-est figcaption{position:absolute;inset:auto 0 0;padding:16px 7px 7px;font-size:10.5px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+          .mld-est.sel{outline:2px solid var(--lume);outline-offset:-2px}
+          .mld-est.sel::after{content:"✓";position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;background:var(--lume);color:#0b0c14;font-size:11px;font-weight:800;display:grid;place-items:center}
+          .mld-mais{position:relative;aspect-ratio:9/14;border-radius:10px;overflow:hidden;border:1px solid rgba(169,180,255,.4)}
+          .mld-mais .borrao{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;filter:blur(7px) saturate(1.2);transform:scale(1.15)}
+          .mld-mais .borrao img{width:100%;height:100%;object-fit:cover}
+          .mld-mais .cta{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;background:rgba(8,9,13,.55);padding:6px}
+          .mld-mais .cta b{font-size:20px;color:var(--branco);letter-spacing:-.02em}
+          .mld-mais .cta span{font-size:10px;color:var(--suave);line-height:1.3}
+          .mld-mais .cta i{font-style:normal;font-size:14px}
+          @media (max-width:720px){.mld-canais{grid-template-columns:repeat(2,1fr)}.mld-estilos{grid-template-columns:repeat(3,1fr)}.mld-esconde{display:none}}
+        </style>
+        <div class="tela mld" role="region" aria-label="Tela de moldes do Lumeo: 7 canais salvos e mais de 40 estilos de edição">
+          <div class="upm-top" aria-hidden="true">
+            <span class="logo">lume<span class="li">o<svg viewBox="0 0 100 100"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></span></span>
+            <div class="upm-abas"><span>Ideias</span><span class="on">Moldes</span><span>Upload</span><span>Painel</span></div>
+            <span class="upm-tema"><i></i>Mudar tema</span>
+          </div>
+          <div class="mld-corpo" aria-hidden="true">
+            <p class="mld-tit">Moldes <small>7 canais</small></p>
+            <div class="mld-canais">
+              <div class="mld-canal ativo"><span>🚗</span><div><b>Carros Antigos</b><br><em>Stop motion · voz grave</em></div></div>
+              <div class="mld-canal"><span>🍲</span><div><b>Receitas da Vó</b><br><em>Livro pop-up · calmo</em></div></div>
+              <div class="mld-canal"><span>🧠</span><div><b>Fatos da Mente</b><br><em>Dinâmico · rápido</em></div></div>
+              <div class="mld-canal mld-esconde"><span>🌌</span><div><b>Mistérios do Espaço</b><br><em>3D · suspense</em></div></div>
+              <div class="mld-canal mld-esconde"><span>🐉</span><div><b>Mitos do Mundo</b><br><em>Cartoon 1930</em></div></div>
+              <div class="mld-canal mld-esconde"><span>📚</span><div><b>Lendas Esquecidas</b><br><em>Colagem · narrado</em></div></div>
+              <div class="mld-canal mld-esconde"><span>⚡</span><div><b>60 Segundos</b><br><em>Shorts · sticker</em></div></div>
+              <div class="mld-canal novo">+ Novo molde</div>
+            </div>
+            <p class="mld-tit">Estilos de edição <small>42 estilos</small></p>
+            <div class="mld-estilos">
+              <figure class="mld-est sel"><img src="estilos/ref-stop-motion.jpg" loading="lazy" alt=""><figcaption>Stop motion</figcaption></figure>
+              <figure class="mld-est"><img src="estilos/ref-cartoon-1930.jpg" loading="lazy" alt=""><figcaption>Cartoon 1930</figcaption></figure>
+              <figure class="mld-est"><img src="estilos/ref-3d.jpg" loading="lazy" alt=""><figcaption>3D</figcaption></figure>
+              <figure class="mld-est"><img src="estilos/ref-pixel-rpg.jpg" loading="lazy" alt=""><figcaption>Pixel RPG</figcaption></figure>
+              <figure class="mld-est mld-esconde"><img src="estilos/ref-livro-popup.jpg" loading="lazy" alt=""><figcaption>Livro pop-up</figcaption></figure>
+              <div class="mld-mais">
+                <div class="borrao"><img src="estilos/ref-colagem.jpg" loading="lazy" alt=""><img src="estilos/ref-sitcom-scifi.jpg" loading="lazy" alt=""><img src="estilos/ref-aurora-glass.jpg" loading="lazy" alt=""><img src="estilos/ref-sticker.jpg" loading="lazy" alt=""></div>
+                <div class="cta"><i>🔒</i><b>+37</b><span>estilos liberados<br>no app</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </article>
   </div>
 </section>
