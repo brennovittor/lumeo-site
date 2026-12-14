@@ -50,6 +50,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;padding:16px 26px;font:600 1.05rem/1 var(--f);letter-spacing:-.01em;text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .btn-pri{background:linear-gradient(180deg,#FFFFFF,#D7DBF3);color:#07080C;box-shadow:0 5px 0 #464D7A,0 12px 34px -10px rgba(169,180,255,.55)}
 .btn-pri::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:brilho 4.5s ease-in-out infinite;will-change:transform}
+.pulsa{animation:pulsaLuz 2.6s ease-in-out infinite}
+@keyframes pulsaLuz{0%,100%{box-shadow:0 5px 0 #464D7A,0 12px 34px -10px rgba(169,180,255,.55),0 0 0 0 rgba(169,180,255,.45)}50%{box-shadow:0 5px 0 #464D7A,0 14px 44px -8px rgba(169,180,255,.85),0 0 0 10px rgba(169,180,255,0)}}
+.pulsa:hover,.pulsa:active{animation:none}
+@media (prefers-reduced-motion:reduce){.pulsa{animation:none}}
 .btn-pri:hover{transform:translateY(-2px);box-shadow:0 7px 0 #464D7A,0 18px 40px -10px rgba(169,180,255,.7)}
 .btn-pri:active{transform:translateY(4px);box-shadow:0 1px 0 #464D7A,0 6px 18px -8px rgba(169,180,255,.5)}
 @keyframes brilho{0%,70%{transform:translateX(0) skewX(-20deg)}100%{transform:translateX(475%) skewX(-20deg)}}
@@ -204,7 +208,7 @@ footer .logo{font-size:20px;color:var(--mudo)}
     <p class="sub-h">Canais Dark 100% Automáticos.</p>
     <p class="lead">Um software que roda no seu computador e faz o trabalho de uma produtora inteira: acha o que já estourou no YouTube, escreve o roteiro, narra, edita, cria a thumbnail e deixa o upload pronto. Você só confere e aprova.</p>
     <div class="acoes">
-      <a class="btn btn-pri" href="#oferta" data-cta>Quero o Lumeo <span class="seta" aria-hidden="true">→</span></a>
+      <a class="btn btn-pri pulsa" href="#oferta" data-cta>Garantir minha vaga <span class="seta" aria-hidden="true">→</span></a>
       <div class="vagas-hero">
         <p class="vagas-tag"><span class="vagas-ponto" aria-hidden="true"></span>Condição das 100 primeiras vagas</p>
         <p class="vagas-de">De <s>R$997</s> por apenas</p>
@@ -1094,6 +1098,7 @@ footer a{color:var(--suave)}
 .barra.on{transform:none}
 .barra b{font-size:1.12rem;font-weight:700}
 .barra span{display:block;font-size:.8rem;color:var(--mudo)}
+.barra .barra-vagas{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--lume);margin-bottom:2px}
 .barra .btn{padding:12px 18px;font-size:.96rem;box-shadow:0 3px 0 #464D7A}
 .igdm{position:fixed;right:20px;bottom:20px;z-index:45;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--branco)}
 .igdm-txt{background:rgba(16,19,28,.9);backdrop-filter:blur(8px);border:1px solid var(--linha2);border-radius:10px;padding:9px 13px;font-size:.86rem;font-weight:600}
@@ -1123,8 +1128,8 @@ body.ck-aberto{overflow:hidden}
 @media (max-width:720px){.barra{display:flex}.igdm{bottom:88px;right:14px}.igdm-txt{display:none}}
 </style>
 <div class="barra" id="barra" aria-hidden="true">
-  <div><b class="num">12x R$49,20</b><span>7 dias de garantia</span></div>
-  <a class="btn btn-pri" href="#oferta" data-cta tabindex="-1">Quero o Lumeo</a>
+  <div><span class="barra-vagas">100 primeiras vagas</span><b class="num">12x R$49,20</b><span>7 dias de garantia</span></div>
+  <a class="btn btn-pri pulsa" href="#oferta" data-cta tabindex="-1">Quero o Lumeo</a>
 </div>
 
 <div class="ck" id="ck" role="dialog" aria-modal="true" aria-labelledby="ck-titulo" hidden>
