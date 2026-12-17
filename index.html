@@ -463,68 +463,30 @@ footer .logo{font-size:20px;color:var(--mudo)}
         <style>
           .js .p3d .mld.tela{transform:translateY(40px) scale(.97)}
           .js .p3d.on .mld.tela{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
-          .mld{background:#000;overflow:hidden;font-size:13px}
-          .mld-corpo{padding:18px 20px 0;position:relative}
-          .mld-tit{display:flex;align-items:baseline;gap:8px;margin:0 0 12px;font-weight:700;font-size:16px;color:var(--branco)}
-          .mld-tit small{font-weight:400;font-size:12px;color:var(--mudo)}
-          .mld-sub{margin:0 0 10px;font-weight:700;font-size:12.5px;color:var(--branco)}
-          .mld-sub small{font-weight:400;color:var(--mudo);margin-left:6px}
-          .mld-canais{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
-          .mld-canal{border-radius:14px;background:#121214;padding:16px;min-height:86px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
-          .mld-canal svg{width:18px;height:18px;color:var(--branco)}
-          .mld-canal b{color:var(--branco);font-size:14px}
-          .mld-canal.novo{background:transparent;border:1px solid #2a2a2e;align-items:center;justify-content:center;color:var(--mudo);font-weight:600}
-          .mld-dest{width:31%;aspect-ratio:9/16;max-height:250px;border-radius:14px;overflow:hidden;position:relative;margin-bottom:14px}
-          .mld-dest img{width:100%;height:100%;object-fit:cover;display:block}
-          .mld-dest span{position:absolute;inset:auto 0 0;padding:24px 10px 10px;font-weight:700;font-size:12.5px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85))}
-          .mld-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative}
-          .mld-b{border:1px solid #2a2a2e;border-radius:12px;background:#0d0d0f;padding:0 14px;height:46px;display:flex;align-items:center;font-weight:700;font-size:12.5px;color:var(--branco);line-height:1.2}
-          .mld-b.capa{position:relative;overflow:hidden;border:0;padding:0}
-          .mld-b.capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
-          .mld-b.capa span{position:relative;padding:0 14px}
-          .mld-b.sel{border-color:#fff}
-          .mld-fim{position:relative;margin-top:-150px;height:150px;background:linear-gradient(rgba(0,0,0,0),#000 70%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:20px}
-          .mld-fim span{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid rgba(169,180,255,.4);background:var(--lume-f);color:var(--branco);font-weight:600;font-size:12.5px}
-          .mld-fim span em{font-style:normal;color:var(--lume)}
-          @media (max-width:720px){.mld-grade{grid-template-columns:repeat(2,1fr)}.mld-dest{width:46%}.mld-b.esc{display:none}}
+          .mld{background:#060607;padding:26px 24px;font-size:14px}
+          .mld-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+          .mld-cab b{color:var(--branco);font-size:17px}
+          .mld-cab span{font-size:12px;color:var(--mudo);border:1px solid #2a2a2e;border-radius:999px;padding:5px 12px}
+          .mld-lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+          .mld-lista li{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;background:#0f0f11;border:1px solid #1f1f23;border-radius:12px;padding:12px 16px}
+          .mld-lista small{color:var(--mudo);font-size:12.5px}
+          .mld-lista b{color:var(--branco);font-weight:600}
+          .mld-lista em{font-style:normal;color:var(--lume)}
+          .mld-pe{margin:18px 0 0;display:flex;align-items:center;gap:10px;color:var(--branco);font-weight:600}
+          .mld-pe i{width:22px;height:22px;border-radius:50%;background:#2BD46A;color:#04150A;display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
+          @media (max-width:520px){.mld-lista li{grid-template-columns:1fr;gap:2px}}
         </style>
-        <div class="tela mld" role="region" aria-label="Tela de moldes do Lumeo com os estilos de edição">
-          <div class="upm-top" aria-hidden="true">
-            <span class="logo">lume<span class="li">o<svg viewBox="0 0 100 100"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></span></span>
-            <div class="upm-abas"><span>Ideias</span><span class="on">Moldes</span><span>Upload</span><span>Engajamento</span><span>Painel</span></div>
-            <span class="upm-tema"><i></i>Mudar tema</span>
-          </div>
-          <div class="mld-corpo" aria-hidden="true">
-            <p class="mld-tit">Moldes <small>1 canal</small></p>
-            <div class="mld-canais">
-              <div class="mld-canal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 4c-8 0-14 5-14 13v3M6 17c5 0 10-3 11-9"/></svg><b>Exemplo</b></div>
-              <div class="mld-canal novo">+ Novo molde</div>
-            </div>
-            <p class="mld-tit">Estilos de edição <small>42 estilos</small></p>
-            <p class="mld-sub">Consumo baixo<small>6</small></p>
-            <div class="mld-dest"><img src="estilos/ref-dinamico.jpg" loading="lazy" alt=""><span>Shorts Dinâmico Simples</span></div>
-            <div class="mld-grade">
-              <div class="mld-b">Split Motion Pro</div>
-              <div class="mld-b">Espiral</div>
-              <div class="mld-b">Showreel motion</div>
-              <div class="mld-b capa"><img src="estilos/ref-colagem.jpg" loading="lazy" alt=""><span>Colagem</span></div>
-              <div class="mld-b capa"><img src="estilos/ref-sticker.jpg" loading="lazy" alt=""><span>Sticker</span></div>
-              <div class="mld-b capa"><img src="estilos/ref-aurora-glass.jpg" loading="lazy" alt=""><span>Aurora glass</span></div>
-              <div class="mld-b">Terminal ASCII</div>
-              <div class="mld-b">Bonecos de palito</div>
-              <div class="mld-b">Ciência vetorial</div>
-              <div class="mld-b">Teatro de sombras</div>
-              <div class="mld-b">Pôster psicodélico</div>
-              <div class="mld-b">Tech brilhante</div>
-              <div class="mld-b">Lançamento de produto</div>
-              <div class="mld-b">Isométrico pastel</div>
-              <div class="mld-b">Kawaii</div>
-              <div class="mld-b">Pixel 16-bit</div>
-              <div class="mld-b">Diorama voxel</div>
-              <div class="mld-b">Lousa mágica</div>
-            </div>
-            <div class="mld-fim"><span>+ 23 estilos <em>· veja tudo no app</em></span></div>
-          </div>
+        <div class="tela mld" role="region" aria-label="O que fica salvo em cada canal">
+          <div class="mld-cab"><b>O que fica salvo em cada canal</b></div>
+          <ul class="mld-lista">
+            <li><small>Assunto</small><b>O tema do canal</b></li>
+            <li><small>Tom de voz</small><b>Como o narrador fala</b></li>
+            <li><small>Ritmo</small><b>Velocidade dos cortes e duração</b></li>
+            <li><small>Estilo de edição</small><b>O visual dos vídeos, entre <em>42 estilos</em></b></li>
+            <li><small>Thumbnail</small><b>O tipo de capa</b></li>
+            <li><small>Produto</small><b>O que você quer vender</b></li>
+          </ul>
+          <p class="mld-pe"><i>✓</i>Configura uma vez. Vale para todo vídeo novo.</p>
         </div>
       </div>
             </div>
